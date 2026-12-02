@@ -6,3 +6,4 @@ dist
 .env*
 test/shots
 .vercel
+test/shots-live
