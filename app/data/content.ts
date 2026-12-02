@@ -1,68 +1,76 @@
 // ponytail: one content file for both sides; move to a CMS only if Gaël edits it himself.
 
-// TODO(Tim): Gaël's real address. The contact form opens a pre-filled mail to it.
-export const CONTACT_EMAIL = 'contact@gael-lacault.fr'
+export const CONTACT = {
+  email: 'lacaultgael@gmail.com',
+  phoneFr: { label: '+33 7 81 85 40 39', href: 'tel:+33781854039' },
+  phoneUs: { label: '+1 (347) 209-2977', href: 'tel:+13472092977' },
+}
+export const CONTACT_EMAIL = CONTACT.email
 
 /* ───────────── Festival ───────────── */
 
-// PLACEHOLDER numbers (brief: "imagine them, we'll fill them in later"). 2020 = covid, no edition.
-// Anchor: the 2024 edition was billed as the 18th (poster in the 2024 video).
+// Edition numbers come from the real posters: 2018 = 10e, 2021 = 13e, 2023 = 15e → 1st edition in 2009.
+// Visitors / cars / bands are PLACEHOLDERS (brief: "imagine them"). 2020 shown as the covid gap.
 export const editions = [
-  { year: 2006, visitors: 150, cars: 25, bands: 1 },
-  { year: 2007, visitors: 300, cars: 40, bands: 2 },
-  { year: 2008, visitors: 450, cars: 60, bands: 2 },
-  { year: 2009, visitors: 700, cars: 85, bands: 3 },
-  { year: 2010, visitors: 900, cars: 110, bands: 3 },
-  { year: 2011, visitors: 1200, cars: 140, bands: 3 },
-  { year: 2012, visitors: 1500, cars: 170, bands: 4 },
-  { year: 2013, visitors: 1900, cars: 210, bands: 4 },
-  { year: 2014, visitors: 2300, cars: 250, bands: 4 },
-  { year: 2015, visitors: 2800, cars: 300, bands: 5 },
-  { year: 2016, visitors: 3200, cars: 340, bands: 5 },
-  { year: 2017, visitors: 3700, cars: 380, bands: 5 },
-  { year: 2018, visitors: 4100, cars: 420, bands: 6 },
-  { year: 2019, visitors: 4600, cars: 460, bands: 6 },
+  { year: 2009, visitors: 300, cars: 40, bands: 1 },
+  { year: 2010, visitors: 600, cars: 70, bands: 2 },
+  { year: 2011, visitors: 900, cars: 100, bands: 2 },
+  { year: 2012, visitors: 1300, cars: 140, bands: 3 },
+  { year: 2013, visitors: 1700, cars: 180, bands: 3 },
+  { year: 2014, visitors: 2200, cars: 230, bands: 3 },
+  { year: 2015, visitors: 2700, cars: 280, bands: 4 },
+  { year: 2016, visitors: 3200, cars: 330, bands: 4 },
+  { year: 2017, visitors: 3800, cars: 380, bands: 4 },
+  { year: 2018, visitors: 4300, cars: 420, bands: 3 },
+  { year: 2019, visitors: 4800, cars: 460, bands: 4 },
   { year: 2020, visitors: 0, cars: 0, bands: 0, covid: true },
-  { year: 2021, visitors: 3900, cars: 380, bands: 5 },
-  { year: 2022, visitors: 5200, cars: 500, bands: 6 },
-  { year: 2023, visitors: 6000, cars: 560, bands: 6 },
-  { year: 2024, visitors: 6500, cars: 600, bands: 6 },
-  { year: 2025, visitors: 7000, cars: 650, bands: 7 },
+  { year: 2021, visitors: 4200, cars: 400, bands: 4 },
+  { year: 2022, visitors: 5500, cars: 500, bands: 5 },
+  { year: 2023, visitors: 6500, cars: 580, bands: 5 },
+  { year: 2024, visitors: 7000, cars: 620, bands: 5 },
 ] as const
 
-// Posters: Gaël is sending the HD originals. Drop each one at public/img/posters/<year>.webp and set
-// `poster` below: the ring shows the real poster instead of the mock-up drawn from a video still.
-const stills: Record<number, string> = {
-  2015: 'Is2-xwpEevA', 2016: 'FwqSizloyYs', 2017: 'g5knwwwBdnw', 2018: 'WRSqbBGjWeI', 2019: 'P-5qLWRAcbE',
-  2021: 'vgO4VodchGk', 2022: '0IV4KC5wh2w', 2023: 'lEHXtgGmCtM', 2024: 'ok3Fu78WsU4', 2025: 'PZHqg_A-Zag',
+type Poster = { year: number; edition: number; date: string; bands: string[]; img?: string; car: string; tone: 'teal' | 'gold' | 'navy' | 'red' }
+const cars = ['charger', 'camaro', 'mustang', 'cadillac', 'hotrod']
+const tones: Poster['tone'][] = ['teal', 'gold', 'navy', 'red']
+// Known line-ups (from the posters and the video archive). TODO(Gaël): fill the other years.
+const lineups: Record<number, string[]> = {
+  2016: ['The Twin Souls'],
+  2017: ['Fuzztop'],
+  2018: ['Charlaz', 'Patrick Rondat', 'The Gutter Boys'],
+  2021: ['Satan Jokers', 'Existance', 'Back in Town', 'Marcellus Rex'],
+  2023: ['Electric Mary', 'The Mercury Riots', 'Patrick Rondat', 'Seeds of Mary', 'Burning Jake'],
 }
-const heads: Record<number, string> = {
-  2006: 'La première', 2017: 'Fuzztop', 2018: 'The Gutter Boys', 2021: 'Satan Jokers · Patrick Rondat',
-  2022: 'Le retour', 2023: 'Electric Mary', 2025: 'Et ça continue',
-}
-const fill = Object.values(stills) // placeholder stills for years without footage
-const tints = ['var(--color-sky)', 'var(--color-sun)', 'var(--color-pink)', 'var(--color-mint)', 'var(--color-grape)']
+const dates: Record<number, string> = { 2018: '15 sept.', 2021: '18 sept.', 2023: '16 sept.', 2024: '14 sept.' }
+// Real posters found so far; Gaël sends the rest in HD → public/img/posters/<year>.webp
+const real = [2018, 2021, 2023]
 
-export const posters: { year: number; edition: number; img: string; head: string; bg: string; poster?: string }[] =
-  editions.filter(e => !('covid' in e)).map((e, i) => ({
-    year: e.year,
-    edition: i + 1,
-    img: `/img/botr/${stills[e.year] ?? fill[i % fill.length]}.webp`,
-    head: heads[e.year] ?? 'American cars & rock',
-    bg: tints[i % tints.length]!,
-    poster: undefined, // e.g. '/img/posters/2024.webp'
-  }))
+export const posters: Poster[] = editions.map((e, i) => ({
+  year: e.year,
+  edition: e.year - 2008,
+  date: dates[e.year] ?? 'sept.',
+  bands: lineups[e.year] ?? ['Rock’n’roll live'],
+  img: real.includes(e.year) ? `/img/posters/${e.year}.webp` : undefined,
+  car: cars[i % cars.length]!,
+  tone: tones[i % tones.length]!,
+}))
 
 // Names seen on the festival's video archive. TODO(Tim/Gaël): complete the list.
 export const bands = [
-  { name: 'Electric Mary', from: 'Australie', note: 'BOTR inscrit comme date officielle de leur tournée' },
-  { name: 'The Mercury Riots', from: '', note: '' },
-  { name: 'Satan Jokers', from: 'France', note: '' },
-  { name: 'Les Pas Fréquentables', from: 'France', note: '' },
-  { name: 'Patrick Rondat', from: 'France', note: 'guitar hero' },
-  { name: 'The Gutter Boys', from: '', note: '' },
-  { name: 'The Twin Souls', from: '', note: '' },
-  { name: 'Fuzztop', from: '', note: '' },
+  { name: 'Electric Mary', tag: 'Power rock · Australie', year: 2023, star: true },
+  { name: 'The Mercury Riots', tag: 'Power rock · Los Angeles', year: 2023 },
+  { name: 'Satan Jokers', tag: 'feat. Renaud Hantson', year: 2021 },
+  { name: 'Patrick Rondat', tag: 'Guitar hero', year: 2018 },
+  { name: 'Seeds of Mary', tag: 'Power rock · France', year: 2023 },
+  { name: 'Burning Jake', tag: 'Rock sudiste · France', year: 2023 },
+  { name: 'Back in Town', tag: 'Tribute to Thin Lizzy', year: 2021 },
+  { name: 'Existance', tag: 'Hard rock', year: 2021 },
+  { name: 'Marcellus Rex', tag: 'Power rock', year: 2021 },
+  { name: 'The Gutter Boys', tag: '', year: 2018 },
+  { name: 'Charlaz', tag: '', year: 2018 },
+  { name: 'Les Pas Fréquentables', tag: '', year: 2021 },
+  { name: 'The Twin Souls', tag: '', year: 2016 },
+  { name: 'Fuzztop', tag: '', year: 2017 },
 ]
 
 export const festivalVideos = [

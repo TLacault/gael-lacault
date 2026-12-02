@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import gsap from 'gsap'
 import { SplitText } from 'gsap/SplitText'
-import { jkdVideos, lineage, timeline } from '~/data/content'
+import { CONTACT, jkdVideos, lineage, timeline } from '~/data/content'
 
 useHead({ title: 'Jeet Kune Do · Gaël Lacault', htmlAttrs: { style: '--sb-thumb:#d3262b;--sb-track:#0d0d0c' } })
 
@@ -65,7 +65,7 @@ useGsap(root, (mm) => {
     <header class="nav">
       <NuxtLink to="/" class="nav-home">Gaël Lacault</NuxtLink>
       <nav class="nav-links" aria-label="Sections">
-        <a href="#lignee">Lignée</a><a href="#parcours">Parcours</a><a href="#preuves">Preuves</a><a href="#cours">Cours</a><a href="#contact">Contact</a>
+        <a href="#lignee">Lignée</a><a href="#parcours">Parcours</a><a href="#preuves">Preuves</a><a href="#cours">Cours à NYC</a><a href="#contact">Contact</a>
       </nav>
       <NuxtLink to="/festival" class="nav-other">Bouliac On The Rock →</NuxtLink>
     </header>
@@ -77,7 +77,7 @@ useGsap(root, (mm) => {
       <div class="hero-copy">
         <p class="kicker">Jun Fan Gung Fu · Jeet Kune Do · Non Classical Gung Fu</p>
         <h1 class="hero-title"><span class="ln"><span>Jeet</span></span> <span class="ln"><em>Kune Do</em></span></h1>
-        <p class="hero-sub">Gaël Lacault, représentant de Jesse Glover, <br>premier élève de Bruce Lee, pour la France.</p>
+        <p class="hero-sub">Gaël Lacault, représentant de Jesse Glover, premier élève de Bruce Lee, pour la France. <br>Aujourd’hui à New York.</p>
       </div>
       <p class="hero-cap">Nonza, Corse, 2000</p>
       <FxScrollCue class="hero-cue" label="Défiler" />
@@ -206,11 +206,19 @@ useGsap(root, (mm) => {
         <img src="/img/jkd/club-bouliac-hartmann.webp" alt="Pierre Hartmann et Gaël Lacault au centre, avec les élèves du club de Bouliac" loading="lazy">
         <div class="today-hero-copy">
           <p class="kicker">Aujourd’hui</p>
-          <h2 class="h2">Le club<br><em>de Bouliac</em></h2>
-          <p>Gaël enseigne le non classical gung fu et le jun fan jeet kune do à Bouliac, près de Bordeaux. Cours réguliers, self-défense, stages avec les autres héritiers de Jesse, comme Pierre Hartmann.</p>
+          <h2 class="h2">De Bouliac<br><em>à Manhattan</em></h2>
+          <p>Pendant des années, Gaël a enseigné le non classical gung fu et le jun fan jeet kune do dans son club de Bouliac, près de Bordeaux, avec des stages aux côtés de Pierre Hartmann. Il vit aujourd’hui à New York et y ouvre ses premiers cours.</p>
         </div>
       </div>
+      <p class="today-cap">Le club de Bouliac : Pierre Hartmann et Gaël au centre, avec les élèves.</p>
       <div class="wrap">
+        <div class="park" data-reveal>
+          <p class="park-year">1959</p>
+          <div>
+            <p class="park-t">Les premiers cours <em>se donnent dehors</em></p>
+            <p class="park-d">Comme Bruce Lee à Seattle, qui enseignait dans un parc avant d’avoir une salle, Gaël commence en plein air, à Manhattan. Le lieu sera choisi avec les premiers élèves. Petits groupes, le travail se fait au contact : chi sao, rafales, déplacements.</p>
+          </div>
+        </div>
         <h3 class="h3" data-reveal>Pourquoi venir essayer</h3>
         <ol class="reasons">
           <li v-for="(r, i) in reasons" :key="r.t" class="reason">
@@ -220,10 +228,10 @@ useGsap(root, (mm) => {
           </li>
         </ol>
         <div class="practical" data-reveal>
-          <p><span>Où</span>Bouliac (33), à 10 min de Bordeaux</p>
+          <p><span>Où</span>Manhattan, New York · en plein air, lieu à choisir ensemble</p>
           <p><span>Qui</span>Adultes, débutants bienvenus</p>
-          <p><span>Quand</span>Horaires à confirmer</p>
-          <p><span>Premier cours</span>Cours d’essai sur demande</p>
+          <p><span>Quand</span>Créneaux fixés avec les premiers élèves</p>
+          <p><span>Langues</span>English · Français</p>
         </div>
       </div>
     </section>
@@ -249,7 +257,12 @@ useGsap(root, (mm) => {
         <div>
           <p class="kicker">Contact</p>
           <h2 class="h2">Un cours<br><em>d’essai ?</em></h2>
-          <p class="contact-lede">Écrivez à Gaël : il vous répond avec les horaires et le lieu du prochain cours.</p>
+          <p class="contact-lede">Écrivez ou appelez Gaël : il cherche ses premiers élèves à New York et vous répond avec le lieu et l’heure du premier cours.</p>
+          <ul class="direct">
+            <li><span>New York</span><a :href="CONTACT.phoneUs.href">{{ CONTACT.phoneUs.label }}</a></li>
+            <li><span>Email</span><a :href="`mailto:${CONTACT.email}`">{{ CONTACT.email }}</a></li>
+            <li><span>France</span><a :href="CONTACT.phoneFr.href">{{ CONTACT.phoneFr.label }}</a></li>
+          </ul>
         </div>
         <ContactForm variant="mono" subject="Jeet Kune Do" />
       </div>
@@ -399,7 +412,19 @@ useGsap(root, (mm) => {
 
 .contact { padding: 10rem 0; border-top: 1px solid color-mix(in oklab, var(--color-bone) 12%, transparent); }
 .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; }
-.contact-lede { margin-top: 1.5rem; max-width: 34ch; color: var(--color-ash); }
+.contact-lede { margin-top: 1.5rem; max-width: 36ch; color: var(--color-ash); }
+.direct { margin-top: 2.5rem; display: grid; gap: .9rem; }
+.direct li { display: flex; gap: 1rem; align-items: baseline; }
+.direct span { width: 5.5rem; font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: var(--color-blood); }
+.direct a { font: 400 1.25rem var(--font-serif); transition: color .2s; }
+.direct a:hover { color: var(--color-blood); }
+.today-cap { padding: 1rem 5vw 0; font-size: .75rem; color: color-mix(in oklab, var(--color-night) 60%, transparent); }
+.park { display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center; margin-top: 5rem; padding: 2.5rem 0; border-block: 1px solid var(--color-night); }
+.park-year { font: italic 400 clamp(4rem, 10vw, 9rem)/.8 var(--font-serif); color: var(--color-blood); }
+.park-t { font: 400 clamp(1.8rem, 3.2vw, 2.8rem)/1.05 var(--font-serif); }
+.park-t em { font-style: italic; }
+.park-d { margin-top: 1rem; max-width: 60ch; color: color-mix(in oklab, var(--color-night) 75%, transparent); }
+@media (max-width: 760px) { .park { grid-template-columns: 1fr; gap: 1rem; } }
 @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
 
 .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 2rem 5vw; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--color-ash); border-top: 1px solid color-mix(in oklab, var(--color-bone) 12%, transparent); }

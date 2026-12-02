@@ -2,11 +2,12 @@
 import gsap from 'gsap'
 import { posters } from '~/data/content'
 
-// Signature of the festival side: the posters hang on a 3D carousel; scroll turns it, the pointer tilts it.
-// Reduced motion / no JS: a plain swipeable row.
+// Signature of the festival side: every edition's poster hangs on a 3D carousel; scroll turns it,
+// the pointer tilts it. Years without the real poster yet get a mock-up in the posters' own style.
+// Reduced motion: a plain swipeable row.
 const section = ref<HTMLElement>()
 const ring = ref<HTMLElement>()
-const active = ref(posters.length - 1)
+const active = ref(0)
 const step = 360 / posters.length
 
 useGsap(section, (mm) => {
@@ -23,66 +24,96 @@ useGsap(section, (mm) => {
         active.value = Math.round(-st.rot / step) % posters.length
       },
     })
-    // newest poster first: start the ring on it
-    gsap.set(ring.value!, { rotateY: 0 })
-    const onMove = (e: PointerEvent) => tilt((e.clientY / innerHeight - 0.5) * -10)
+    const onMove = (e: PointerEvent) => tilt((e.clientY / innerHeight - 0.5) * -8)
     addEventListener('pointermove', onMove, { passive: true })
     return () => { removeEventListener('pointermove', onMove); tween.kill() }
   })
 })
+const cur = computed(() => posters[active.value]!)
 </script>
 
 <template>
-  <section ref="section" class="pr section" aria-labelledby="pr-title">
+  <section ref="section" class="pr section grain" aria-labelledby="pr-title">
+    <div class="pr-bg" aria-hidden="true" />
     <div class="pr-head">
-      <h2 id="pr-title" class="pr-title">Les affiches</h2>
-      <p class="pr-year" aria-live="polite">{{ posters[active]?.year }}</p>
+      <div>
+        <p class="pr-kick">16 éditions, 16 affiches</p>
+        <h2 id="pr-title" class="pr-title"><span class="neon">Les affiches</span></h2>
+      </div>
+      <p class="pr-now" aria-live="polite">
+        <span class="pr-year">{{ cur.year }}</span>
+        <span class="pr-meta">{{ cur.edition }}<sup>{{ cur.edition === 1 ? 're' : 'e' }}</sup> édition · {{ cur.bands.join(' · ') }}</span>
+      </p>
     </div>
     <div class="pr-stage">
       <div ref="ring" class="pr-ring">
         <article
-          v-for="(p, i) in posters" :key="p.year" class="pr-poster"
-          :class="{ on: i === active }"
-          :style="{ '--i': i, '--step': `${step}deg`, background: p.bg }"
+          v-for="(p, i) in posters" :key="p.year" class="pr-poster" :class="[`t-${p.tone}`, { on: i === active }]"
+          :style="{ '--i': i, '--step': `${step}deg` }"
         >
-          <span class="pr-ed">{{ p.edition }}<sup>{{ p.edition === 1 ? 're' : 'e' }}</sup></span>
-          <img v-if="p.poster" class="pr-real" :src="p.poster" :alt="`Affiche Bouliac On The Rock ${p.year}`" loading="lazy">
+          <img v-if="p.img" class="pr-real" :src="p.img" :alt="`Affiche de Bouliac On The Rock ${p.year}, ${p.edition}e édition`" loading="lazy">
           <template v-else>
-          <div class="pr-img"><img :src="p.img" :alt="`Bouliac On The Rock ${p.year}`" loading="lazy"></div>
-          <p class="pr-name">Bouliac<br>on the rock</p>
-          <p class="pr-head-line">{{ p.head }}</p>
-          <p class="pr-foot"><span>{{ p.year }}</span><span>Parking du stade · Bouliac (33)</span></p>
+            <span class="mk-stripes" aria-hidden="true" />
+            <p class="mk-top"><span class="mk-ed">{{ p.edition }}<sup>{{ p.edition === 1 ? 're' : 'e' }}</sup><small>édition</small></span><span class="mk-date">{{ p.date }} {{ p.year }}</span></p>
+            <p class="mk-logo"><span class="mk-script">Bouliac</span><span class="mk-sub">on the Rock</span></p>
+            <img class="mk-car" :src="`/img/fx/${p.car}.webp`" alt="" loading="lazy">
+            <div class="mk-band">
+              <p class="mk-stars">★ ★ ★ ★ ★ ★ ★ ★ ★</p>
+              <p class="mk-line">Concerts / Expo voitures USA</p>
+              <p class="mk-bands">{{ p.bands.slice(0, 3).join(' · ') }}</p>
+              <p class="mk-foot">Parking stade · Bouliac bourg</p>
+            </div>
           </template>
         </article>
       </div>
     </div>
-    <p class="pr-hint">Affiches reconstituées en attendant les originaux en HD.</p>
+    <p class="pr-hint">Affiches originales : 2018, 2021, 2023. Les autres arrivent en HD.</p>
   </section>
 </template>
 
 <style scoped>
-.pr { position: relative; background: var(--color-ink); color: var(--color-cream); padding: 6rem 0 3rem; }
-.pr-head { position: relative; z-index: 2; pointer-events: none; display: flex; justify-content: space-between; align-items: end; padding: 0 5vw; }
-.pr-title { font: 900 clamp(2.5rem, 7vw, 6.5rem)/.85 var(--font-rock); font-stretch: 125%; text-transform: uppercase; }
-.pr-year { font: 900 clamp(3rem, 9vw, 8rem)/.8 var(--font-rock); font-stretch: 62%; color: var(--color-sun); font-variant-numeric: tabular-nums; }
-.pr-stage { display: flex; gap: 1.5rem; overflow-x: auto; padding: 3rem 5vw; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pr { position: relative; background: var(--color-ink); color: var(--color-cream); padding: 6rem 0 3rem; overflow: hidden; }
+.pr-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 60%, color-mix(in oklab, var(--color-red) 22%, transparent), transparent 60%), url(/img/bg/f16.webp) center/cover; filter: brightness(.22) saturate(.8); }
+.pr-head { position: relative; z-index: 2; pointer-events: none; display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding: 0 5vw; }
+.pr-kick { font: 800 .8rem var(--font-rock); letter-spacing: .3em; text-transform: uppercase; color: var(--color-gold); }
+.pr-title { font-size: clamp(3rem, 7vw, 6.5rem); line-height: 1; margin-top: .3rem; }
+.pr-now { text-align: right; }
+.pr-year { display: block; font: 900 clamp(3rem, 8vw, 7rem)/.85 var(--font-rock); font-stretch: 62%; color: var(--color-gold); font-variant-numeric: tabular-nums; }
+.pr-meta { display: block; margin-top: .4rem; font-size: .85rem; max-width: 32ch; margin-left: auto; opacity: .8; }
+.pr-stage { position: relative; display: flex; gap: 1.5rem; overflow-x: auto; padding: 3rem 5vw; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .pr-ring { display: contents; }
-.pr-poster { flex: 0 0 min(70vw, 320px); scroll-snap-align: center; aspect-ratio: 2/3; border: 4px solid var(--color-cream); color: var(--color-ink); padding: 1rem; display: grid; grid-template-rows: auto 1fr auto auto auto; gap: .6rem; position: relative; box-shadow: 10px 10px 0 var(--color-pink); }
-.pr-ed { position: absolute; top: -1.4rem; right: -1.2rem; width: 4.2rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; background: var(--color-cream); border: 3px solid var(--color-ink); font: 900 1.4rem var(--font-rock); rotate: 12deg; z-index: 1; }
-.pr-ed sup { font-size: .5em; }
+.pr-hint { position: relative; padding: 0 5vw; font-size: .8rem; opacity: .5; }
+
+/* poster (real or mock-up) */
+.pr-poster { --bg: var(--color-teal); --stripe: var(--color-gold); --stripe2: var(--color-red); flex: 0 0 min(70vw, 320px); scroll-snap-align: center; aspect-ratio: 2/3; position: relative; overflow: hidden; background: var(--bg); color: #fff; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .8); container-type: inline-size; }
+.t-gold { --bg: var(--color-gold); --stripe: #f6c76a; --stripe2: var(--color-red); color: var(--color-ink); }
+.t-navy { --bg: var(--color-navy); --stripe: var(--color-gold); --stripe2: var(--color-teal); }
+.t-red { --bg: #b8262b; --stripe: var(--color-gold); --stripe2: var(--color-cream); }
 .pr-real { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pr-img { border: 3px solid var(--color-ink); overflow: hidden; background: #000; min-height: 0; }
-.pr-img img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.15) saturate(1.25); }
-.pr-name { font: 900 2.1rem/.82 var(--font-rock); font-stretch: 125%; text-transform: uppercase; }
-.pr-head-line { font: 800 1rem var(--font-rock); background: var(--color-ink); color: var(--color-cream); padding: .3rem .5rem; justify-self: start; text-transform: uppercase; }
-.pr-foot { display: flex; justify-content: space-between; gap: .6rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; border-top: 3px solid var(--color-ink); padding-top: .4rem; }
-.pr-hint { padding: 0 5vw; font-size: .8rem; opacity: .5; }
+.mk-stripes { position: absolute; inset: 0 0 0 52%; width: 26%; background: linear-gradient(90deg, var(--stripe) 0 46%, transparent 46% 54%, var(--stripe2) 54%); opacity: .9; }
+.mk-top { position: relative; display: flex; justify-content: space-between; align-items: start; padding: 5cqi; }
+.mk-ed { display: grid; place-items: center; width: 17cqi; aspect-ratio: 1; background: var(--color-cream); color: var(--color-ink); font: 900 6cqi/1 var(--font-rock); border-radius: 3px; }
+.mk-ed sup { font-size: .5em; } .mk-ed small { display: block; font-size: 2.6cqi; font-weight: 600; }
+.mk-date { font: 900 6.5cqi var(--font-rock); font-stretch: 70%; text-transform: uppercase; }
+.mk-logo { position: relative; text-align: center; margin-top: 2cqi; rotate: -6deg; }
+.mk-script { display: block; font: 400 23cqi/0.9 var(--font-script); color: var(--color-cream); text-shadow: .03em .04em 0 var(--color-ink), .06em .08em 0 color-mix(in oklab, var(--color-ink) 40%, transparent); }
+.t-gold .mk-script { color: #fff; }
+.mk-sub { display: block; font: 400 9cqi var(--font-script); margin-top: -2cqi; padding-left: 20cqi; }
+.mk-car { position: relative; width: 92%; margin: 1cqi auto 0; display: block; filter: drop-shadow(0 4cqi 3cqi rgb(0 0 0 / .45)); }
+.mk-band { position: absolute; left: 0; right: 0; bottom: 0; background: var(--color-ink); color: var(--color-cream); padding: 3cqi 5cqi 4cqi; text-align: center; }
+.mk-stars { font-size: 3.4cqi; letter-spacing: .6em; color: var(--color-cream); }
+.mk-line { font: 900 5.2cqi var(--font-rock); font-stretch: 70%; text-transform: uppercase; margin-top: 1cqi; }
+.mk-bands { font: 900 7.4cqi/1.05 var(--font-rock); font-stretch: 62%; text-transform: uppercase; color: var(--color-gold); margin-top: 1.5cqi; }
+.mk-foot { font-size: 2.8cqi; text-transform: uppercase; letter-spacing: .12em; margin-top: 1.5cqi; opacity: .75; }
 
 /* 3D mode */
-.is-3d { height: 100dvh; padding-top: 5rem; }
-.is-3d .pr-stage { display: block; overflow: visible; height: 74vh; margin-top: 0; perspective: 1400px; padding: 0; }
-.is-3d .pr-ring { --r: calc(min(46vh, 60vw) * 3.4); translate: 0 0 calc(var(--r) * -1); display: block; position: relative; width: min(46vh, 60vw); aspect-ratio: 2/3; margin: 2vh auto 0; transform-style: preserve-3d; }
-.is-3d .pr-poster { position: absolute; inset: 0; width: 100%; transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--r)); backface-visibility: hidden; filter: brightness(.45) saturate(.7); transition: filter .5s; }
+.is-3d { height: 100dvh; padding-top: 5.5rem; }
+.is-3d .pr-stage { display: block; overflow: visible; height: 72vh; perspective: 1400px; padding: 0; }
+.is-3d .pr-ring { --w: min(44vh, 60vw); --r: calc(var(--w) * 2.9); translate: 0 0 calc(var(--r) * -1); display: block; position: relative; width: var(--w); aspect-ratio: 2/3; margin: 3vh auto 0; transform-style: preserve-3d; }
+.is-3d .pr-poster { position: absolute; inset: 0; width: 100%; transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--r)); backface-visibility: hidden; filter: brightness(.4) saturate(.6); transition: filter .5s; }
 .is-3d .pr-poster.on { filter: none; }
-@media (max-width: 767px) { .is-3d .pr-ring { width: 46vw; margin-top: 10vh; --r: calc(46vw * 3.2); } .pr-name { font-size: 1.6rem; } }
+@media (max-width: 767px) {
+  .pr-head { flex-direction: column; align-items: start; gap: .5rem; } .pr-now { text-align: left; } .pr-meta { margin-left: 0; }
+  .is-3d .pr-ring { --w: 52vw; margin-top: 6vh; }
+}
 </style>

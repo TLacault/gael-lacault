@@ -6,14 +6,17 @@
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Festival: Memphis on cream, ink outlines */
-  --color-cream: #fff3dc;
-  --color-ink: #111;
-  --color-pink: #ff4f9a;
-  --color-sun: #ffd23f;
-  --color-sky: #2ec4e8;
-  --color-grape: #7b4dff;
-  --color-mint: #3ddc97;
+  --font-script: "Yellowtail", "Brush Script MT", cursive;
+
+  /* Festival: 80s rock / roadside diner. Warm black, cream, rock red, poster gold & teal, chrome */
+  --color-cream: #f3e6cf;
+  --color-ink: #120d0b;
+  --color-tar: #1c1513;
+  --color-red: #d62a2f;
+  --color-gold: #eaa53a;
+  --color-teal: #2b9ea3;
+  --color-navy: #1d3a5c;
+  --color-chrome: #c9ccd1;
 
   /* JKD: monochrome + one red */
   --color-night: #0d0d0c;
@@ -24,15 +27,17 @@
 
 html { scrollbar-width: thin; scrollbar-color: var(--sb-thumb, #888) var(--sb-track, #111); }
 body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
-::selection { background: var(--color-pink); color: var(--color-ink); }
+::selection { background: var(--color-red); color: var(--color-ink); }
 
-/* Brutalist block: ink outline + hard offset shadow that "presses" on hover */
-.brut { border: 3px solid var(--color-ink); box-shadow: 6px 6px 0 var(--color-ink); transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s cubic-bezier(.2,.8,.2,1); }
-@media (hover: hover) { .brut-hover:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--color-ink); } }
-.brut-hover:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--color-ink); }
-
-.dots { background-image: radial-gradient(var(--color-ink) 1.4px, transparent 1.6px); background-size: 16px 16px; }
-.stripes { background-image: repeating-linear-gradient(-45deg, var(--color-ink) 0 3px, transparent 3px 12px); }
+.stripes { background-image: repeating-linear-gradient(-45deg, currentColor 0 3px, transparent 3px 12px); }
+/* film grain over photographic sections */
+.grain::after { content: ""; position: absolute; inset: -50%; pointer-events: none; z-index: 1; opacity: .09; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 1s steps(4) infinite; }
+@keyframes grain { 25% { translate: -3% 2% } 50% { translate: 2% -3% } 75% { translate: -2% -1% } }
+/* neon script: glow tube + soft halo, flickers on once */
+.neon { font-family: var(--font-script); color: #fff4f0; text-shadow: 0 0 .04em #fff, 0 0 .12em var(--glow, var(--color-red)), 0 0 .35em var(--glow, var(--color-red)), 0 0 .8em color-mix(in oklab, var(--glow, var(--color-red)) 60%, transparent); }
+.neon-on { animation: flicker 1.6s steps(1) both .4s; }
+@keyframes flicker { 0% { opacity: .15 } 8% { opacity: 1 } 12% { opacity: .3 } 18% { opacity: 1 } 40% { opacity: .55 } 44%, 100% { opacity: 1 } }
+.stars { letter-spacing: .5em; color: var(--color-gold); }
 
 .section { overflow-x: clip; }
 

@@ -4,9 +4,9 @@ import { editions } from '~/data/content'
 
 type Metric = 'visitors' | 'cars' | 'bands'
 const metrics: { key: Metric; label: string; unit: string; color: string }[] = [
-  { key: 'visitors', label: 'Entrées', unit: 'entrées', color: 'var(--color-pink)' },
-  { key: 'cars', label: 'Voitures', unit: 'voitures', color: 'var(--color-sky)' },
-  { key: 'bands', label: 'Groupes', unit: 'groupes', color: 'var(--color-sun)' },
+  { key: 'visitors', label: 'Entrées', unit: 'entrées', color: 'var(--color-red)' },
+  { key: 'cars', label: 'Voitures', unit: 'voitures', color: 'var(--color-teal)' },
+  { key: 'bands', label: 'Groupes', unit: 'groupes', color: 'var(--color-gold)' },
 ]
 const metric = ref<Metric>('visitors')
 const current = computed(() => metrics.find(m => m.key === metric.value)!)
@@ -40,14 +40,14 @@ useGsap(root, (mm) => {
         <span v-else><b>{{ shown[metric].toLocaleString('fr-FR') }}</b> {{ current.unit }}</span>
       </p>
     </div>
-    <div class="gc-plot" @pointerleave="hover = null">
+    <div class="gc-plot" :style="{ gridTemplateColumns: `repeat(${editions.length}, 1fr)` }" @pointerleave="hover = null">
       <div
         v-for="(e, i) in editions" :key="e.year" class="gc-col"
         @pointerenter="hover = i" @focus="hover = i" @blur="hover = null"
         tabindex="0" :aria-label="'covid' in e ? `${e.year} : pas d'édition (covid)` : `${e.year} : ${e[metric]} ${current.unit}`"
       >
-        <div v-if="'covid' in e" class="gc-covid stripes"><span>COVID</span></div>
-        <div v-else class="gc-bar" :class="{ on: hover === i }" :style="{ height: `${(e[metric] / max) * 100}%`, background: current.color }" />
+        <div v-if="'covid' in e" class="gc-covid"><span class="gc-hatch stripes" /><span class="gc-covid-t">Covid</span></div>
+        <div v-else class="gc-bar" :class="{ on: hover === i }" :style="{ height: `${(e[metric] / max) * 100}%`, background: current.color, '--c': current.color }" />
         <span class="gc-year">{{ String(e.year).slice(2) }}</span>
       </div>
     </div>
@@ -56,20 +56,21 @@ useGsap(root, (mm) => {
 </template>
 
 <style scoped>
-.gc { background: #fff; border: 3px solid var(--color-ink); box-shadow: 10px 10px 0 var(--color-ink); padding: clamp(1rem, 3vw, 2rem); }
+.gc { background: color-mix(in oklab, var(--color-ink) 70%, transparent); backdrop-filter: blur(6px); border: 1px solid color-mix(in oklab, var(--color-cream) 18%, transparent); border-radius: 6px; padding: clamp(1rem, 3vw, 2rem); color: var(--color-cream); }
 .gc-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
 .gc-tabs { display: flex; gap: .5rem; flex-wrap: wrap; }
-.gc-tab { cursor: pointer; padding: .5rem 1rem; border: 3px solid var(--color-ink); border-radius: 999px; font: 800 .9rem var(--font-rock); text-transform: uppercase; background: #fff; transition: background .15s, transform .15s; }
-.gc-tab[aria-selected="true"] { background: var(--c); transform: rotate(-2deg); }
-.gc-read { display: flex; align-items: baseline; gap: .8rem; font-weight: 600; }
-.gc-read-year { font: 900 2.4rem/1 var(--font-rock); font-stretch: 62%; font-variant-numeric: tabular-nums; }
+.gc-tab { cursor: pointer; padding: .5rem 1.1rem; border: 1px solid color-mix(in oklab, var(--color-cream) 30%, transparent); border-radius: 999px; font: 800 .8rem var(--font-rock); letter-spacing: .1em; text-transform: uppercase; color: var(--color-cream); transition: background .2s, border-color .2s, color .2s; }
+.gc-tab[aria-selected="true"] { background: var(--c); border-color: var(--c); color: var(--color-ink); }
+.gc-read { display: flex; align-items: baseline; gap: .8rem; }
+.gc-read-year { font: 900 2.6rem/1 var(--font-rock); font-stretch: 62%; color: var(--color-gold); font-variant-numeric: tabular-nums; }
 .gc-read b { font: 900 1.6rem var(--font-rock); font-variant-numeric: tabular-nums; }
-.gc-plot { display: grid; grid-template-columns: repeat(20, 1fr); gap: clamp(2px, .6vw, 8px); height: clamp(220px, 40vh, 380px); align-items: end; margin-top: 1.5rem; border-bottom: 3px solid var(--color-ink); }
+.gc-plot { display: grid; gap: clamp(3px, .7vw, 10px); height: clamp(220px, 40vh, 380px); align-items: end; margin-top: 1.5rem; border-bottom: 1px solid color-mix(in oklab, var(--color-cream) 40%, transparent); }
 .gc-col { position: relative; height: 100%; display: flex; align-items: flex-end; outline: none; }
-.gc-bar { width: 100%; border: 2px solid var(--color-ink); border-bottom: 0; transform-origin: bottom; transition: height .6s cubic-bezier(.2,.8,.2,1), background .3s, filter .15s; }
-.gc-bar.on, .gc-col:focus-visible .gc-bar { filter: brightness(.85); outline: 3px solid var(--color-ink); }
-.gc-covid { width: 100%; height: 100%; opacity: .25; display: grid; place-items: center; }
-.gc-covid span { writing-mode: vertical-rl; rotate: 180deg; font: 900 .7rem var(--font-rock); background: #fff; padding: .3rem 0; opacity: 1; }
-.gc-year { position: absolute; bottom: -1.6rem; left: 50%; translate: -50% 0; font: 700 .7rem var(--font-mono); }
-.gc-note { margin-top: 2.4rem; font-size: .75rem; opacity: .55; }
+.gc-bar { width: 100%; border-radius: 3px 3px 0 0; transform-origin: bottom; transition: height .6s cubic-bezier(.2,.8,.2,1), background .3s, filter .15s; box-shadow: 0 0 18px -4px var(--c, transparent); }
+.gc-bar.on, .gc-col:focus-visible .gc-bar { filter: brightness(1.25); }
+.gc-covid { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+.gc-hatch { position: absolute; inset: 0; color: color-mix(in oklab, var(--color-cream) 18%, transparent); }
+.gc-covid-t { position: relative; writing-mode: vertical-rl; rotate: 180deg; font: 800 .7rem var(--font-rock); letter-spacing: .2em; text-transform: uppercase; background: var(--color-ink); padding: .4rem .1rem; }
+.gc-year { position: absolute; bottom: -1.6rem; left: 50%; translate: -50% 0; font: 600 .7rem var(--font-mono); opacity: .7; }
+.gc-note { margin-top: 2.4rem; font-size: .75rem; opacity: .5; }
 </style>

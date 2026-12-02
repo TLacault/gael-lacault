@@ -29,6 +29,15 @@
         ],
         "createdAt": "2026-12-02T16:44:06.754Z",
         "reason": "Claude: border-left on .vid-play::after is the CSS triangle of the play icon"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "app/pages/festival.vue"
+        ],
+        "createdAt": "2026-12-02T17:29:12.110Z",
+        "reason": "Claude: chrome-lettering stat numerals are the 80s rock / diner motif of the festival side"
       }
     ]
   }

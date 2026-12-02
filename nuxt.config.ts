@@ -25,6 +25,7 @@ export default defineNuxtConfig({
           face('Bodoni Moda', 'bodoni.woff2', 'font-weight:400 900;'),
           face('Bodoni Moda', 'bodoni-italic.woff2', 'font-weight:400 900;font-style:italic;'),
           face('Inter Tight', 'inter-tight.woff2', 'font-weight:100 900;'),
+          face('Yellowtail', 'yellowtail.woff2', 'font-weight:400;'),
         ].join(''),
       }],
     },

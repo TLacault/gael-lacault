@@ -49,17 +49,16 @@ function submit() {
 .cf-chip { cursor: pointer; padding: .55rem 1rem; font-size: .9rem; user-select: none; }
 .cf-send { cursor: pointer; padding: 1rem 2.2rem; font-size: 1rem; }
 
-/* Rock: ink outlines, hard shadows, Memphis colours */
+/* Rock: cream card, ink lines, rock red */
 .cf--rock { font-family: var(--font-sans); color: var(--color-ink); }
-.cf--rock .cf-field span { font-family: var(--font-rock); font-weight: 800; }
-.cf--rock input, .cf--rock textarea { background: #fff; border: 3px solid var(--color-ink); box-shadow: 4px 4px 0 var(--color-ink); transition: box-shadow .15s, transform .15s; }
-.cf--rock input:focus, .cf--rock textarea:focus { box-shadow: 4px 4px 0 var(--color-pink); transform: translate(-2px, -2px); }
-.cf--rock .cf-chip { border: 3px solid var(--color-ink); background: #fff; font-weight: 700; border-radius: 999px; transition: background .15s, transform .15s; }
-.cf--rock .cf-chip.on { background: var(--color-sun); transform: rotate(-2deg); }
-.cf--rock .cf-chip:has(:focus-visible) { outline: 3px solid var(--color-grape); outline-offset: 3px; }
-.cf--rock .cf-send { font-family: var(--font-rock); font-weight: 900; font-stretch: 115%; text-transform: uppercase; background: var(--color-pink); border: 3px solid var(--color-ink); box-shadow: 6px 6px 0 var(--color-ink); transition: transform .15s, box-shadow .15s; }
-.cf--rock .cf-send:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--color-ink); }
-.cf--rock .cf-send:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--color-ink); }
+.cf--rock .cf-field span { font-family: var(--font-rock); font-weight: 800; letter-spacing: .2em; }
+.cf--rock input, .cf--rock textarea { background: #fff; border: 2px solid var(--color-ink); border-radius: 4px; transition: border-color .2s, box-shadow .2s; }
+.cf--rock input:focus, .cf--rock textarea:focus { border-color: var(--color-red); box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-red) 20%, transparent); }
+.cf--rock .cf-chip { border: 2px solid var(--color-ink); border-radius: 999px; font-weight: 700; transition: background .2s, color .2s; }
+.cf--rock .cf-chip.on { background: var(--color-ink); color: var(--color-gold); }
+.cf--rock .cf-chip:has(:focus-visible) { outline: 2px solid var(--color-red); outline-offset: 3px; }
+.cf--rock .cf-send { font: 900 1.05rem var(--font-rock); font-stretch: 75%; letter-spacing: .15em; text-transform: uppercase; background: var(--color-red); color: var(--color-cream); border-radius: 999px; box-shadow: 0 10px 30px -10px rgb(214 42 47 / .8); transition: translate .2s, background .2s; }
+.cf--rock .cf-send:hover { translate: 0 -2px; background: #b9222a; }
 
 /* Mono: hairlines on black, a single red */
 .cf--mono { color: var(--color-bone); }
