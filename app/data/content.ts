@@ -1,4 +1,5 @@
 // ponytail: one content file for both sides; move to a CMS only if Gaël edits it himself.
+import type { T } from '~/composables/useLang'
 
 export const CONTACT = {
   email: 'lacaultgael@gmail.com',
@@ -30,7 +31,7 @@ export const editions = [
   { year: 2024, visitors: 7000, cars: 620, bands: 5 },
 ] as const
 
-type Poster = { year: number; edition: number; date: string; bands: string[]; img?: string; car: string; tone: 'teal' | 'gold' | 'navy' | 'red' }
+type Poster = { year: number; edition: number; date: T; bands: string[]; img?: string; car: string; tone: 'teal' | 'gold' | 'navy' | 'red' }
 const cars = ['charger', 'camaro', 'mustang', 'cadillac', 'hotrod']
 const tones: Poster['tone'][] = ['teal', 'gold', 'navy', 'red']
 // Known line-ups (from the posters and the video archive). TODO(Gaël): fill the other years.
@@ -41,76 +42,83 @@ const lineups: Record<number, string[]> = {
   2021: ['Satan Jokers', 'Existance', 'Back in Town', 'Marcellus Rex'],
   2023: ['Electric Mary', 'The Mercury Riots', 'Patrick Rondat', 'Seeds of Mary', 'Burning Jake'],
 }
-const dates: Record<number, string> = { 2018: '15 sept.', 2021: '18 sept.', 2023: '16 sept.', 2024: '14 sept.' }
+const days: Record<number, number> = { 2018: 15, 2021: 18, 2023: 16, 2024: 14 }
 // Real posters found so far; Gaël sends the rest in HD → public/img/posters/<year>.webp
 const real = [2018, 2021, 2023]
+const poster = (y: number) => `/img/posters/${y}.webp`
 
 export const posters: Poster[] = editions.map((e, i) => ({
   year: e.year,
   edition: e.year - 2008,
-  date: dates[e.year] ?? 'sept.',
+  date: days[e.year] ? { fr: `${days[e.year]} sept.`, en: `Sept. ${days[e.year]}` } : { fr: 'sept.', en: 'Sept.' },
   bands: lineups[e.year] ?? ['Rock’n’roll live'],
-  img: real.includes(e.year) ? `/img/posters/${e.year}.webp` : undefined,
+  img: real.includes(e.year) ? poster(e.year) : undefined,
   car: cars[i % cars.length]!,
   tone: tones[i % tones.length]!,
 }))
 
-// Names seen on the festival's video archive. TODO(Tim/Gaël): complete the list.
-export const bands = [
-  { name: 'Electric Mary', tag: 'Power rock · Australie', year: 2023, star: true },
-  { name: 'The Mercury Riots', tag: 'Power rock · Los Angeles', year: 2023 },
-  { name: 'Satan Jokers', tag: 'feat. Renaud Hantson', year: 2021 },
-  { name: 'Patrick Rondat', tag: 'Guitar hero', year: 2018 },
-  { name: 'Seeds of Mary', tag: 'Power rock · France', year: 2023 },
-  { name: 'Burning Jake', tag: 'Rock sudiste · France', year: 2023 },
-  { name: 'Back in Town', tag: 'Tribute to Thin Lizzy', year: 2021 },
-  { name: 'Existance', tag: 'Hard rock', year: 2021 },
-  { name: 'Marcellus Rex', tag: 'Power rock', year: 2021 },
-  { name: 'The Gutter Boys', tag: '', year: 2018 },
-  { name: 'Charlaz', tag: '', year: 2018 },
-  { name: 'Les Pas Fréquentables', tag: '', year: 2021 },
-  { name: 'The Twin Souls', tag: '', year: 2016 },
-  { name: 'Fuzztop', tag: '', year: 2017 },
+// Hover picture: the band on the Bouliac stage when a video exists, else that year's poster.
+const still = (id: string) => `/img/botr/${id}.webp`
+export const bands: { name: string; tag: T; year: number; img: string; star?: boolean }[] = [
+  { name: 'Electric Mary', tag: { fr: 'Power rock · Australie', en: 'Power rock · Australia' }, year: 2023, img: still('lEHXtgGmCtM'), star: true },
+  { name: 'The Mercury Riots', tag: { fr: 'Power rock · Los Angeles', en: 'Power rock · Los Angeles' }, year: 2023, img: still('SXmW-SlABbk') },
+  { name: 'Satan Jokers', tag: { fr: 'feat. Renaud Hantson', en: 'feat. Renaud Hantson' }, year: 2021, img: still('rq1qhrLg9kQ') },
+  { name: 'Patrick Rondat', tag: { fr: 'Guitar hero', en: 'Guitar hero' }, year: 2018, img: still('vgO4VodchGk') },
+  { name: 'Seeds of Mary', tag: { fr: 'Power rock · France', en: 'Power rock · France' }, year: 2023, img: poster(2023) },
+  { name: 'Burning Jake', tag: { fr: 'Rock sudiste · France', en: 'Southern rock · France' }, year: 2023, img: poster(2023) },
+  { name: 'Back in Town', tag: { fr: 'Tribute to Thin Lizzy', en: 'Thin Lizzy tribute' }, year: 2021, img: poster(2021) },
+  { name: 'Existance', tag: { fr: 'Hard rock', en: 'Hard rock' }, year: 2021, img: poster(2021) },
+  { name: 'Marcellus Rex', tag: { fr: 'Power rock', en: 'Power rock' }, year: 2021, img: poster(2021) },
+  { name: 'The Gutter Boys', tag: { fr: 'Rock’n’roll', en: 'Rock’n’roll' }, year: 2018, img: still('WRSqbBGjWeI') },
+  { name: 'Charlaz', tag: { fr: 'Rock', en: 'Rock' }, year: 2018, img: poster(2018) },
+  { name: 'Les Pas Fréquentables', tag: { fr: 'Rock · France', en: 'Rock · France' }, year: 2021, img: still('rq1qhrLg9kQ') },
+  { name: 'The Twin Souls', tag: { fr: 'Rock', en: 'Rock' }, year: 2016, img: still('kbdHVatFHC0') },
+  { name: 'Fuzztop', tag: { fr: 'Rock', en: 'Rock' }, year: 2017, img: still('KRegvuZeBDQ') },
 ]
 
-export const festivalVideos = [
-  { id: 'Oz_yex903O0', title: "Rencontre avec l'organisateur", year: 2024 },
-  { id: 'lEHXtgGmCtM', title: 'Electric Mary en live', year: 2023 },
-  { id: 'rq1qhrLg9kQ', title: 'Satan Jokers · Les Pas Fréquentables', year: 2021 },
-  { id: 'ok3Fu78WsU4', title: "Rock N' Roll et voitures américaines", year: 2024 },
+export const SOCIAL = {
+  facebook: 'https://www.facebook.com/profile.php?id=100063526571641',
+  instagram: 'https://www.instagram.com/festival.botr/',
+}
+
+export const festivalVideos: { id: string; title: T; year: number }[] = [
+  { id: 'Oz_yex903O0', title: { fr: 'Rencontre avec l’organisateur', en: 'Meet the organiser' }, year: 2024 },
+  { id: 'lEHXtgGmCtM', title: { fr: 'Electric Mary en live', en: 'Electric Mary live' }, year: 2023 },
+  { id: 'rq1qhrLg9kQ', title: { fr: 'Satan Jokers · Les Pas Fréquentables', en: 'Satan Jokers · Les Pas Fréquentables' }, year: 2021 },
+  { id: 'ok3Fu78WsU4', title: { fr: 'Rock’n’roll et voitures américaines', en: 'Rock’n’roll and American cars' }, year: 2024 },
 ]
 
 /* ───────────── Jeet Kune Do ───────────── */
 
-export const lineage = [
-  { name: 'Bruce Lee', dates: '1940 – 1973', role: 'Crée le Jun Fan Gung Fu à Seattle, puis le Jeet Kune Do.' },
-  { name: 'Jesse Glover', dates: '1935 – 2012', role: 'Premier élève et assistant de Bruce Lee, avec qui il s’entraîne chaque jour pendant cinq ans. Fondateur du Non Classical Gung Fu.' },
-  { name: 'Gaël Lacault', dates: 'depuis 1998', role: 'Élève puis ami de Jesse, qu’il reçoit chez lui après les stages. Son seul élève reconnu en France.' },
+export const lineage: { name: string; dates: T; role: T }[] = [
+  { name: 'Bruce Lee', dates: { fr: '1940 – 1973', en: '1940 – 1973' }, role: { fr: 'Crée le Jun Fan Gung Fu à Seattle, puis le Jeet Kune Do.', en: 'Creates Jun Fan Gung Fu in Seattle, then Jeet Kune Do.' } },
+  { name: 'Jesse Glover', dates: { fr: '1935 – 2012', en: '1935 – 2012' }, role: { fr: 'Premier élève et assistant de Bruce Lee, avec qui il s’entraîne chaque jour pendant cinq ans. Fondateur du Non Classical Gung Fu.', en: 'Bruce Lee’s first student and assistant, training with him every day for five years. Founder of Non Classical Gung Fu.' } },
+  { name: 'Gaël Lacault', dates: { fr: 'depuis 1998', en: 'since 1998' }, role: { fr: 'Élève puis ami de Jesse, qu’il reçoit chez lui après les stages. Son seul élève reconnu en France.', en: 'Jesse’s student, then his friend, hosting him at home after seminars. His only recognised student in France.' } },
 ]
 
 // Captions come from the Flickr titles Gaël wrote himself.
-export const timeline: { year: string; place: string; img?: string; text: string }[] = [
-  { year: '1988', place: 'Paris', text: 'Commence par la boxe française. Puis le wing chun traditionnel avec Jean-Pierre Defosse, l’un des premiers Français partis aux États-Unis rapporter le savoir de Bruce Lee.' },
-  { year: '1990s', place: 'Paris', img: '/img/jkd/jeet-center-carter-wong.webp', text: 'Au Jeet Center d’Alain Deselle, avec Carter Wong. Gaël y devient instructeur.' },
-  { year: '1998', place: 'Paris', img: '/img/jkd/1998-chinatown-paris-glover.webp', text: 'Chinatown, avec Jesse Glover, Steve Smith, Alain Deselle et J.-P. Defosse. Première rencontre, lors d’un stage de non classical gung fu.' },
-  { year: '1999', place: 'Paris', img: '/img/jkd/1999-valera-paris.webp', text: 'Jeet Kune Do chez Valera.' },
-  { year: '1999', place: 'Paris', img: '/img/jkd/1999-carter-wong-paris.webp', text: 'Avec Carter Wong.' },
-  { year: '1999', place: 'Seattle', img: '/img/jkd/1999-linda-lee-taky-kimura.webp', text: 'Avec Linda Lee, la femme de Bruce Lee, et Taky Kimura, son assistant, au séminaire du Jun Fan Jeet Kune Do Nucleus.' },
-  { year: '1999', place: 'Seattle', img: '/img/jkd/1999-shannon-lee.webp', text: 'Avec Shannon Lee, la fille de Bruce Lee : « To Gaël, peace & brotherhood ».' },
-  { year: '1999', place: 'Seattle', img: '/img/jkd/1999-ted-wong-bustillo.webp', text: 'Avec Ted Wong et Richard Bustillo, élèves directs de Bruce Lee.' },
-  { year: '1999', place: 'Seattle', img: '/img/jkd/1999-tim-tackett-seattle.webp', text: 'Avec Tim Tackett.' },
-  { year: '1999', place: 'Seattle', img: '/img/jkd/1999-ecole-taky-kimura.webp', text: 'Dans l’école de Taky Kimura.' },
-  { year: '1999', place: 'Seattle', img: '/img/jkd/1999-tombe-bruce-lee.webp', text: 'Sur la tombe de Bruce Lee, Lake View Cemetery.' },
-  { year: '2000', place: 'Corse', img: '/img/jkd/2000-flying-kick-corse.webp', text: 'Flying kick, plage de Nonza.' },
-  { year: '2001', place: 'Amsterdam', img: '/img/jkd/2001-dan-lee-amsterdam.webp', text: 'Avec Dan Lee, élève de Bruce Lee à Los Angeles.' },
-  { year: '2009', place: 'Genève', img: '/img/jkd/2009-geneve-hartmann-glover.webp', text: 'Chez Pierre Hartmann, avec Jesse Glover.' },
-  { year: '—', place: 'Séminaire', img: '/img/jkd/seminaire-glover-3.webp', text: 'Jesse Glover en séminaire.' },
-  { year: '—', place: 'Séminaire', img: '/img/jkd/seminaire-glover-1.webp', text: 'Aux côtés de Jesse.' },
-  { year: '—', place: 'Chi sao', img: '/img/jkd/chi-sao-cass-magda.webp', text: 'Chi sao avec Cass Magda.' },
+export const timeline: { year: string; place: T; img?: string; text: T }[] = [
+  { year: '1988', place: { fr: 'Paris', en: 'Paris' }, text: { fr: 'Commence par la boxe française. Puis le wing chun traditionnel avec Jean-Pierre Defosse, l’un des premiers Français partis aux États-Unis rapporter le savoir de Bruce Lee.', en: 'Starts with French boxing (savate). Then traditional wing chun with Jean-Pierre Defosse, one of the first Frenchmen to bring Bruce Lee’s knowledge back from the United States.' } },
+  { year: '1990s', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/jeet-center-carter-wong.webp', text: { fr: 'Au Jeet Center d’Alain Deselle, avec Carter Wong. Gaël y devient instructeur.', en: 'At Alain Deselle’s Jeet Center, with Carter Wong. Gaël becomes an instructor there.' } },
+  { year: '1998', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/1998-chinatown-paris-glover.webp', text: { fr: 'Chinatown, avec Jesse Glover, Steve Smith, Alain Deselle et J.-P. Defosse. Première rencontre, lors d’un stage de non classical gung fu.', en: 'Chinatown, with Jesse Glover, Steve Smith, Alain Deselle and J.-P. Defosse. First meeting, at a non classical gung fu seminar.' } },
+  { year: '1999', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/1999-valera-paris.webp', text: { fr: 'Jeet Kune Do chez Valera.', en: 'Jeet Kune Do at Valera’s.' } },
+  { year: '1999', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/1999-carter-wong-paris.webp', text: { fr: 'Avec Carter Wong.', en: 'With Carter Wong.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-linda-lee-taky-kimura.webp', text: { fr: 'Avec Linda Lee, la femme de Bruce Lee, et Taky Kimura, son assistant, au séminaire du Jun Fan Jeet Kune Do Nucleus.', en: 'With Linda Lee, Bruce Lee’s wife, and Taky Kimura, his assistant, at the Jun Fan Jeet Kune Do Nucleus seminar.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-shannon-lee.webp', text: { fr: 'Avec Shannon Lee, la fille de Bruce Lee : « To Gaël, peace & brotherhood ».', en: 'With Shannon Lee, Bruce Lee’s daughter: “To Gaël, peace & brotherhood”.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-ted-wong-bustillo.webp', text: { fr: 'Avec Ted Wong et Richard Bustillo, élèves directs de Bruce Lee.', en: 'With Ted Wong and Richard Bustillo, direct students of Bruce Lee.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-tim-tackett-seattle.webp', text: { fr: 'Avec Tim Tackett.', en: 'With Tim Tackett.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-ecole-taky-kimura.webp', text: { fr: 'Dans l’école de Taky Kimura.', en: 'In Taky Kimura’s school.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-tombe-bruce-lee.webp', text: { fr: 'Sur la tombe de Bruce Lee, Lake View Cemetery.', en: 'At Bruce Lee’s grave, Lake View Cemetery.' } },
+  { year: '2000', place: { fr: 'Corse', en: 'Corsica' }, img: '/img/jkd/2000-flying-kick-corse.webp', text: { fr: 'Flying kick, plage de Nonza.', en: 'Flying kick, Nonza beach.' } },
+  { year: '2001', place: { fr: 'Amsterdam', en: 'Amsterdam' }, img: '/img/jkd/2001-dan-lee-amsterdam.webp', text: { fr: 'Avec Dan Lee, élève de Bruce Lee à Los Angeles.', en: 'With Dan Lee, Bruce Lee’s student in Los Angeles.' } },
+  { year: '2009', place: { fr: 'Genève', en: 'Geneva' }, img: '/img/jkd/2009-geneve-hartmann-glover.webp', text: { fr: 'Chez Pierre Hartmann, avec Jesse Glover.', en: 'At Pierre Hartmann’s, with Jesse Glover.' } },
+  { year: '—', place: { fr: 'Séminaire', en: 'Seminar' }, img: '/img/jkd/seminaire-glover-3.webp', text: { fr: 'Jesse Glover en séminaire.', en: 'Jesse Glover teaching a seminar.' } },
+  { year: '—', place: { fr: 'Séminaire', en: 'Seminar' }, img: '/img/jkd/seminaire-glover-1.webp', text: { fr: 'Aux côtés de Jesse.', en: 'Alongside Jesse.' } },
+  { year: '—', place: { fr: 'Chi sao', en: 'Chi sao' }, img: '/img/jkd/chi-sao-cass-magda.webp', text: { fr: 'Chi sao avec Cass Magda.', en: 'Chi sao with Cass Magda.' } },
 ]
 
-export const jkdVideos = [
-  { id: 'VsRQof61F30', title: 'Jun Fan Gung Fu · Jeet Kune Do · Non Classical Gung Fu' },
-  { id: 'CynFQNtxUa4', title: 'Du Wing Chun au JKD, avec Pierre Hartmann' },
-  { id: 'lea4HQPuGYE', title: 'Mouvements de Jun Fan / Non Classical Gung Fu' },
+export const jkdVideos: { id: string; title: T }[] = [
+  { id: 'VsRQof61F30', title: { fr: 'Jun Fan Gung Fu · Jeet Kune Do · Non Classical Gung Fu', en: 'Jun Fan Gung Fu · Jeet Kune Do · Non Classical Gung Fu' } },
+  { id: 'CynFQNtxUa4', title: { fr: 'Du Wing Chun au JKD, avec Pierre Hartmann', en: 'From Wing Chun to JKD, with Pierre Hartmann' } },
+  { id: 'lea4HQPuGYE', title: { fr: 'Mouvements de Jun Fan / Non Classical Gung Fu', en: 'Jun Fan / Non Classical Gung Fu movements' } },
 ]

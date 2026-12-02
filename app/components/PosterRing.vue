@@ -30,6 +30,8 @@ useGsap(section, (mm) => {
   })
 })
 const cur = computed(() => posters[active.value]!)
+const { t, tr } = useLang()
+const ord = (n: number) => t(n === 1 ? 're' : 'e', n === 1 ? 'st' : n === 2 ? 'nd' : n === 3 ? 'rd' : 'th')
 </script>
 
 <template>
@@ -37,12 +39,12 @@ const cur = computed(() => posters[active.value]!)
     <div class="pr-bg" aria-hidden="true" />
     <div class="pr-head">
       <div>
-        <p class="pr-kick">16 éditions, 16 affiches</p>
-        <h2 id="pr-title" class="pr-title"><span class="neon">Les affiches</span></h2>
+        <p class="pr-kick">{{ t('16 éditions, 16 affiches', '16 festivals, 16 posters') }}</p>
+        <h2 id="pr-title" class="pr-title"><span class="neon">{{ t('Les affiches', 'The posters') }}</span></h2>
       </div>
       <p class="pr-now" aria-live="polite">
         <span class="pr-year">{{ cur.year }}</span>
-        <span class="pr-meta">{{ cur.edition }}<sup>{{ cur.edition === 1 ? 're' : 'e' }}</sup> édition · {{ cur.bands.join(' · ') }}</span>
+        <span class="pr-meta">{{ cur.edition }}<sup>{{ ord(cur.edition) }}</sup> {{ t('édition', 'edition') }} · {{ cur.bands.join(' · ') }}</span>
       </p>
     </div>
     <div class="pr-stage">
@@ -51,35 +53,35 @@ const cur = computed(() => posters[active.value]!)
           v-for="(p, i) in posters" :key="p.year" class="pr-poster" :class="[`t-${p.tone}`, { on: i === active }]"
           :style="{ '--i': i, '--step': `${step}deg` }"
         >
-          <img v-if="p.img" class="pr-real" :src="p.img" :alt="`Affiche de Bouliac On The Rock ${p.year}, ${p.edition}e édition`" loading="lazy">
+          <img v-if="p.img" class="pr-real" :src="p.img" :alt="`${t('Affiche de Bouliac On The Rock', 'Bouliac On The Rock poster')} ${p.year}`" loading="lazy">
           <template v-else>
             <span class="mk-stripes" aria-hidden="true" />
-            <p class="mk-top"><span class="mk-ed">{{ p.edition }}<sup>{{ p.edition === 1 ? 're' : 'e' }}</sup><small>édition</small></span><span class="mk-date">{{ p.date }} {{ p.year }}</span></p>
+            <p class="mk-top"><span class="mk-ed">{{ p.edition }}<sup>{{ ord(p.edition) }}</sup><small>{{ t('édition', 'edition') }}</small></span><span class="mk-date">{{ tr(p.date) }} {{ p.year }}</span></p>
             <p class="mk-logo"><span class="mk-script">Bouliac</span><span class="mk-sub">on the Rock</span></p>
             <img class="mk-car" :src="`/img/fx/${p.car}.webp`" alt="" loading="lazy">
             <div class="mk-band">
               <p class="mk-stars">★ ★ ★ ★ ★ ★ ★ ★ ★</p>
-              <p class="mk-line">Concerts / Expo voitures USA</p>
+              <p class="mk-line">{{ t('Concerts / Expo voitures USA', 'Concerts / US car show') }}</p>
               <p class="mk-bands">{{ p.bands.slice(0, 3).join(' · ') }}</p>
-              <p class="mk-foot">Parking stade · Bouliac bourg</p>
+              <p class="mk-foot">{{ t('Parking stade · Bouliac bourg', 'Stadium car park · Bouliac') }}</p>
             </div>
           </template>
         </article>
       </div>
     </div>
-    <p class="pr-hint">Affiches originales : 2018, 2021, 2023. Les autres arrivent en HD.</p>
+    <p class="pr-hint">{{ t('Affiches originales : 2018, 2021, 2023. Les autres arrivent en HD.', 'Original posters: 2018, 2021, 2023. The rest are on their way in HD.') }}</p>
   </section>
 </template>
 
 <style scoped>
 .pr { position: relative; background: var(--color-ink); color: var(--color-cream); padding: 6rem 0 3rem; overflow: hidden; }
 .pr-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 60%, color-mix(in oklab, var(--color-red) 22%, transparent), transparent 60%), url(/img/bg/f16.webp) center/cover; filter: brightness(.22) saturate(.8); }
-.pr-head { position: relative; z-index: 2; pointer-events: none; display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding: 0 5vw; }
+.pr-head { position: relative; z-index: 2; pointer-events: none; display: flex; justify-content: space-between; align-items: start; gap: 2rem; padding: 0 5vw; }
 .pr-kick { font: 800 .8rem var(--font-rock); letter-spacing: .3em; text-transform: uppercase; color: var(--color-gold); }
 .pr-title { font-size: clamp(3rem, 7vw, 6.5rem); line-height: 1; margin-top: .3rem; }
 .pr-now { text-align: right; }
 .pr-year { display: block; font: 900 clamp(3rem, 8vw, 7rem)/.85 var(--font-rock); font-stretch: 62%; color: var(--color-gold); font-variant-numeric: tabular-nums; }
-.pr-meta { display: block; margin-top: .4rem; font-size: .85rem; max-width: 32ch; margin-left: auto; opacity: .8; }
+.pr-meta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: .4rem; font-size: .85rem; line-height: 1.4; height: 2.8em; max-width: 34ch; margin-left: auto; opacity: .8; }
 .pr-stage { position: relative; display: flex; gap: 1.5rem; overflow-x: auto; padding: 3rem 5vw; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .pr-ring { display: contents; }
 .pr-hint { position: relative; padding: 0 5vw; font-size: .8rem; opacity: .5; }

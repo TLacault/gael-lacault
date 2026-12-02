@@ -4,6 +4,7 @@ import gsap from 'gsap'
 // Two worlds behind one seam. The seam follows the pointer (desktop), drifts on its own when idle,
 // and the side you're on widens. Phones get two stacked halves.
 const root = ref<HTMLElement>()
+const { t } = useLang()
 const split = ref(50)
 
 onMounted(() => {
@@ -34,32 +35,33 @@ onMounted(() => {
 <template>
   <main ref="root" class="home">
     <!-- Festival -->
-    <NuxtLink to="/festival" class="side side--rock group" aria-label="Côté événementiel : Bouliac On The Rock">
+    <NuxtLink to="/festival" class="side side--rock group" :aria-label="t('Côté événementiel : Bouliac On The Rock', 'Events: Bouliac On The Rock')">
       <img class="rock-photo" src="/img/bg/f57.webp" alt="">
       <div class="rock-shade" aria-hidden="true" />
       <img class="rock-fl rock-fl--lp" src="/img/fx/les-paul.webp" alt="">
       <img class="rock-fl rock-fl--car" src="/img/fx/charger.webp" alt="">
       <div class="side-copy">
-        <p class="kicker-rock">Événementiel</p>
+        <p class="kicker-rock">{{ t('Événementiel', 'Events') }}</p>
         <p class="title-rock"><span class="neon neon-on">Bouliac</span><b>On The Rock</b></p>
-        <p class="sub-rock">16 éditions · 7 000 entrées · voitures US & rock</p>
-        <span class="go-rock">Entrer →</span>
+        <p class="sub-rock">{{ t('16 éditions · 7 000 entrées · voitures US & rock', '16 editions · 7,000 visitors · US cars & rock') }}</p>
+        <span class="go-rock">{{ t('Entrer', 'Enter') }} →</span>
       </div>
     </NuxtLink>
 
     <!-- JKD -->
-    <NuxtLink to="/jeet-kune-do" class="side side--jkd group" aria-label="Côté arts martiaux : Jeet Kune Do">
+    <NuxtLink to="/jeet-kune-do" class="side side--jkd group" :aria-label="t('Côté arts martiaux : Jeet Kune Do', 'Martial arts: Jeet Kune Do')">
       <img class="jkd-photo" src="/img/jkd/2000-flying-kick-corse.webp" alt="">
       <div class="jkd-shade" aria-hidden="true" />
       <div class="side-copy side-copy--jkd">
-        <p class="kicker-jkd">Arts martiaux</p>
+        <p class="kicker-jkd">{{ t('Arts martiaux', 'Martial arts') }}</p>
         <p class="title-jkd">Jeet<br><em>Kune Do</em></p>
-        <p class="sub-jkd">Représentant de Jesse Glover, premier élève de Bruce Lee. Aujourd’hui à New York</p>
-        <span class="go-jkd">Entrer <i aria-hidden="true" /></span>
+        <p class="sub-jkd">{{ t('Représentant de Jesse Glover, premier élève de Bruce Lee. Aujourd’hui à New York', 'Representative of Jesse Glover, Bruce Lee’s first student. Now in New York') }}</p>
+        <span class="go-jkd">{{ t('Entrer', 'Enter') }} <i aria-hidden="true" /></span>
       </div>
     </NuxtLink>
 
     <h1 class="name"><span>Gaël</span> <span>Lacault</span></h1>
+    <LangSwitch class="home-lang" />
   </main>
 </template>
 
@@ -98,6 +100,7 @@ onMounted(() => {
 .go-jkd i { width: 5rem; height: 1px; background: var(--color-blood); transform: scaleX(.6); transform-origin: right; transition: transform .5s cubic-bezier(.2,.7,.1,1); }
 .group:hover .go-jkd i { transform: scaleX(1); }
 
+.home-lang { position: absolute; z-index: 6; top: 3vh; right: 3vw; color: var(--color-bone); --ls-on: var(--color-bone); --ls-on-text: var(--color-night); }
 .name { position: absolute; left: var(--split); top: 3.5vh; translate: -50% 0; z-index: 5; pointer-events: none; display: flex; gap: .4em; white-space: nowrap; font-size: clamp(.8rem, 1.1vw, 1rem); letter-spacing: .4em; text-transform: uppercase; }
 .name span:first-child { color: var(--color-gold); font-family: var(--font-rock); font-weight: 900; }
 .name span:last-child { color: var(--color-bone); font-family: var(--font-serif); font-style: italic; letter-spacing: .15em; text-transform: none; font-size: 1.3em; }

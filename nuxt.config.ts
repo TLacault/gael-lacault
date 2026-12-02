@@ -19,6 +19,10 @@ export default defineNuxtConfig({
         { rel: 'preload', href: '/fonts/archivo.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
         { rel: 'preload', href: '/fonts/bodoni.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
       ],
+      script: [{
+        // Non-French browsers without a stored choice: hide until lang.client.ts has switched to English.
+        innerHTML: "try{var s=localStorage.getItem('lang'),b=(navigator.languages&&navigator.languages[0]||navigator.language||'fr').toLowerCase();if(s?s==='en':b.indexOf('fr')!==0){document.documentElement.classList.add('lang-pending');setTimeout(function(){document.documentElement.classList.remove('lang-pending')},2500)}}catch(e){}",
+      }],
       style: [{
         innerHTML: [
           face('Archivo', 'archivo.woff2', 'font-weight:100 900;font-stretch:62% 125%;'),

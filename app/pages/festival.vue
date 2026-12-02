@@ -1,23 +1,25 @@
 <script setup lang="ts">
 import gsap from 'gsap'
-import { bands, CONTACT, festivalVideos } from '~/data/content'
+import { bands, CONTACT, festivalVideos, SOCIAL } from '~/data/content'
 
+const { t, tr, num, lang } = useLang()
+const preview = ref<string | null>(null)
 useHead({ title: 'Bouliac On The Rock · Gaël Lacault', htmlAttrs: { style: '--sb-thumb:#d62a2f;--sb-track:#120d0b' } })
 
 const root = ref<HTMLElement>()
 
 const stats = [
-  { n: 16, suffix: '', label: 'éditions', sub: '2009 → 2024' },
-  { n: 7000, suffix: '+', label: 'entrées', sub: 'sur une journée' },
-  { n: 600, suffix: '+', label: 'voitures US', sub: 'de toute la France' },
-  { n: 60, suffix: '+', label: 'groupes', sub: 'France, Europe, USA, Australie' },
+  { n: 16, suffix: '', label: { fr: 'éditions', en: 'editions' }, sub: { fr: '2009 → 2024', en: '2009 → 2024' } },
+  { n: 7000, suffix: '+', label: { fr: 'entrées', en: 'visitors' }, sub: { fr: 'sur une journée', en: 'in a single day' } },
+  { n: 600, suffix: '+', label: { fr: 'voitures US', en: 'US cars' }, sub: { fr: 'de toute la France', en: 'from all over France' } },
+  { n: 60, suffix: '+', label: { fr: 'groupes', en: 'bands' }, sub: { fr: 'France, Europe, USA, Australie', en: 'France, Europe, USA, Australia' } },
 ]
 
 const skills = [
-  { title: 'Équipes', tone: 'red', text: 'Recruter, briefer et faire tourner une équipe de bénévoles le jour J : accueil, parking, buvette, scène, sécurité.', chips: ['bénévoles', 'planning', 'sécurité', 'buvette'] },
-  { title: 'Communication', tone: 'teal', text: 'Affiches, presse, radio, réseaux sociaux, partenaires et mairie : faire venir le public, année après année.', chips: ['affiches', 'presse', 'radio', 'mairie'] },
-  { title: 'Préparation', tone: 'gold', text: 'Un an de préparation pour une journée : autorisations, technique son et lumière, plan du site, prestataires.', chips: ['J-365', 'autorisations', 'technique', 'plan du site'] },
-  { title: 'Réseau', tone: 'navy', text: 'Des contacts déjà là : groupes, tourneurs, clubs auto, exposants, sponsors, animateurs radio. Il sait qui appeler.', chips: ['groupes', 'tourneurs', 'clubs auto', 'sponsors'] },
+  { title: { fr: 'Équipes', en: 'Teams' }, tone: 'red', text: { fr: 'Recruter, briefer et faire tourner une équipe de bénévoles le jour J : accueil, parking, buvette, scène, sécurité.', en: 'Recruit, brief and run a volunteer crew on the day: welcome desk, parking, bar, stage, security.' }, chips: { fr: ['bénévoles', 'planning', 'sécurité', 'buvette'], en: ['volunteers', 'scheduling', 'security', 'bar'] } },
+  { title: { fr: 'Communication', en: 'Promotion' }, tone: 'teal', text: { fr: 'Affiches, presse, radio, réseaux sociaux, partenaires et mairie : faire venir le public, année après année.', en: 'Posters, press, radio, social media, partners and the town hall: bringing the crowd back, year after year.' }, chips: { fr: ['affiches', 'presse', 'radio', 'mairie'], en: ['posters', 'press', 'radio', 'town hall'] } },
+  { title: { fr: 'Préparation', en: 'Planning' }, tone: 'gold', text: { fr: 'Un an de préparation pour une journée : autorisations, technique son et lumière, plan du site, prestataires.', en: 'A year of planning for one day: permits, sound and lights, site layout, suppliers.' }, chips: { fr: ['J-365', 'autorisations', 'technique', 'plan du site'], en: ['D-365', 'permits', 'production', 'site plan'] } },
+  { title: { fr: 'Réseau', en: 'Network' }, tone: 'navy', text: { fr: 'Des contacts déjà là : groupes, tourneurs, clubs auto, exposants, sponsors, animateurs radio. Il sait qui appeler.', en: 'Contacts already in place: bands, tour promoters, car clubs, vendors, sponsors, radio hosts. He knows who to call.' }, chips: { fr: ['groupes', 'tourneurs', 'clubs auto', 'sponsors'], en: ['bands', 'promoters', 'car clubs', 'sponsors'] } },
 ]
 
 useGsap(root, (mm) => {
@@ -59,7 +61,7 @@ useGsap(root, (mm) => {
     gsap.utils.toArray<HTMLElement>('.stat-n').forEach((el) => {
       const n = Number(el.dataset.n)
       const o = { v: 0 }
-      gsap.to(o, { v: n, ease: 'power2.out', scrollTrigger: { trigger: el, ...REVEAL }, onUpdate: () => (el.textContent = Math.round(o.v).toLocaleString('fr-FR')) })
+      gsap.to(o, { v: n, ease: 'power2.out', scrollTrigger: { trigger: el, ...REVEAL }, onUpdate: () => (el.textContent = num(Math.round(o.v))) })
     })
     gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
       gsap.fromTo(el, { y: 60, opacity: 0, rotate: Number(el.dataset.reveal || 0) }, { y: 0, opacity: 1, rotate: 0, ease: 'power2.out', scrollTrigger: { trigger: el, ...REVEAL } })
@@ -77,9 +79,12 @@ useGsap(root, (mm) => {
     <header class="nav">
       <NuxtLink to="/" class="nav-home"><span class="neon" style="--glow: var(--color-red)">Gaël Lacault</span></NuxtLink>
       <nav class="nav-links" aria-label="Sections">
-        <a href="#histoire">Histoire</a><a href="#affiches">Affiches</a><a href="#groupes">Groupes</a><a href="#savoir-faire">Savoir-faire</a><a href="#contact">Contact</a>
+        <a href="#histoire">{{ t('Histoire', 'Story') }}</a><a href="#affiches">{{ t('Affiches', 'Posters') }}</a><a href="#groupes">{{ t('Groupes', 'Bands') }}</a><a href="#savoir-faire">{{ t('Savoir-faire', 'Know-how') }}</a><a href="#contact">Contact</a>
       </nav>
-      <NuxtLink to="/jeet-kune-do" class="nav-other">Jeet Kune Do →</NuxtLink>
+      <div class="nav-end">
+        <LangSwitch class="nav-lang" />
+        <NuxtLink to="/jeet-kune-do" class="nav-other"><span class="long">Jeet Kune Do</span><span class="short">JKD</span> →</NuxtLink>
+      </div>
     </header>
 
     <!-- HERO -->
@@ -92,22 +97,22 @@ useGsap(root, (mm) => {
       <div class="fl fl-mic" data-depth="0.5" aria-hidden="true"><img src="/img/fx/mic.webp" alt=""></div>
 
       <div class="hero-logo">
-        <p class="hero-kick"><span class="stars">★★★</span> Concerts & expo voitures USA <span class="stars">★★★</span></p>
+        <p class="hero-kick"><span class="stars">★★★</span> {{ t('Concerts & expo voitures USA', 'Live rock & American car show') }} <span class="stars">★★★</span></p>
         <h1 class="hero-title">
           <span class="hero-script neon neon-on">Bouliac</span>
           <span class="hero-block">On The Rock</span>
         </h1>
-        <p class="hero-dates">2009 – 2024 · 16 éditions · Bouliac, Gironde</p>
+        <p class="hero-dates">2009 – 2024 · {{ t('16 éditions · Bouliac, Gironde', '16 editions · Bouliac, near Bordeaux, France') }}</p>
       </div>
 
       <div class="fl fl-charger" data-depth="1.6" aria-hidden="true"><img src="/img/fx/charger.webp" alt=""></div>
       <div class="fl fl-camaro" data-depth="1.3" aria-hidden="true"><img src="/img/fx/camaro.webp" alt=""></div>
 
       <figure class="hero-founder">
-        <img src="/img/bg/gael-charger.webp" alt="Gaël Lacault devant une Dodge Charger au festival">
-        <figcaption><b>Gaël Lacault</b>fondateur & organisateur</figcaption>
+        <img src="/img/bg/gael-charger.webp" :alt="t('Gaël Lacault devant une Dodge Charger au festival', 'Gaël Lacault with a Dodge Charger at the festival')">
+        <figcaption><b>Gaël Lacault</b>{{ t('fondateur & organisateur', 'founder & organiser') }}</figcaption>
       </figure>
-      <FxScrollCue class="hero-cue" label="Monter le son" />
+      <FxScrollCue class="hero-cue" :label="t('Monter le son', 'Turn it up')" />
     </section>
 
     <FxVelocityMarquee class="marquee" :speed="70">
@@ -119,14 +124,14 @@ useGsap(root, (mm) => {
       <div class="story-bg" aria-hidden="true"><img class="plx" src="/img/bg/f11.webp" alt=""></div>
       <div class="wrap story-grid">
         <div class="story-card" data-reveal="-2">
-          <p class="kick">L’histoire</p>
-          <h2 class="h2">Trois potes,<br>des V8 <span class="neon">& du rock</span></h2>
-          <p>En 2009, c’est un rassemblement de passionnés : trois amateurs de rock, leurs voitures américaines et le parking du stade de Bouliac. Un groupe, des barbecues, des chromes au soleil.</p>
-          <p>Chaque année, Gaël voit plus grand : une vraie scène, des têtes d’affiche, Francis Zegut au micro, des clubs auto de toute la France. Le festival devient le rendez-vous rock de la rentrée en Gironde, jusqu’à figurer sur la tournée de groupes internationaux.</p>
+          <p class="kick">{{ t('L’histoire', 'The story') }}</p>
+          <h2 class="h2">{{ t('Trois potes,', 'Three friends,') }}<br>{{ t('des V8', 'some V8s') }} <span class="neon">{{ t('& du rock', '& rock') }}</span></h2>
+          <p>{{ t('En 2009, c’est un rassemblement de passionnés : trois amateurs de rock, leurs voitures américaines et le parking du stade de Bouliac. Un groupe, des barbecues, des chromes au soleil.', 'In 2009 it’s a meet-up of enthusiasts: three rock fans, their American cars and the Bouliac stadium car park. One band, a few barbecues, chrome in the sun.') }}</p>
+          <p>{{ t('Chaque année, Gaël voit plus grand : une vraie scène, des têtes d’affiche, Francis Zegut au micro, des clubs auto de toute la France. Le festival devient le rendez-vous rock de la rentrée en Gironde, jusqu’à figurer sur la tournée de groupes internationaux.', 'Every year Gaël thinks bigger: a real stage, headliners, radio legend Francis Zegut on the mic, car clubs from all over France. The festival becomes the region’s back-to-school rock event, and ends up on international bands’ tour schedules.') }}</p>
         </div>
         <figure class="story-photo" data-reveal="3">
-          <img src="/img/bg/gael-charger-wide.webp" alt="Gaël Lacault et une Dodge Charger noire sur le parking du festival" loading="lazy">
-          <figcaption>Gaël et sa Charger, sur le parking du stade</figcaption>
+          <img src="/img/bg/gael-charger-wide.webp" :alt="t('Gaël Lacault et une Dodge Charger noire sur le parking du festival', 'Gaël Lacault and a black Dodge Charger in the festival car park')" loading="lazy">
+          <figcaption>{{ t('Gaël et sa Charger, sur le parking du stade', 'Gaël and the Charger, stadium car park') }}</figcaption>
         </figure>
       </div>
       <div class="hotrod" aria-hidden="true"><img src="/img/fx/hotrod.webp" alt=""></div>
@@ -137,13 +142,13 @@ useGsap(root, (mm) => {
       <div class="numbers-bg" aria-hidden="true"><img class="plx" src="/img/bg/f86.webp" alt=""></div>
       <div class="wrap">
         <div class="stats">
-          <div v-for="s in stats" :key="s.label" class="stat" data-reveal>
-            <p class="stat-num"><span class="stat-n" :data-n="s.n">{{ s.n.toLocaleString('fr-FR') }}</span>{{ s.suffix }}</p>
-            <p class="stat-label neon" style="--glow: var(--color-red)">{{ s.label }}</p>
-            <p class="stat-sub">{{ s.sub }}</p>
+          <div v-for="s in stats" :key="s.n" class="stat" data-reveal>
+            <p class="stat-num"><span class="stat-n" :data-n="s.n">{{ num(s.n) }}</span>{{ s.suffix }}</p>
+            <p class="stat-label neon" style="--glow: var(--color-red)">{{ tr(s.label) }}</p>
+            <p class="stat-sub">{{ tr(s.sub) }}</p>
           </div>
         </div>
-        <h3 class="h3" data-reveal>La courbe, édition par édition</h3>
+        <h3 class="h3" data-reveal>{{ t('La courbe, édition par édition', 'Year by year') }}</h3>
         <GrowthChart />
       </div>
     </section>
@@ -156,23 +161,25 @@ useGsap(root, (mm) => {
       <div class="bands-bg" aria-hidden="true"><img class="plx" src="/img/bg/f82.webp" alt=""></div>
       <div class="fl fl-explorer" data-depth="0.8" aria-hidden="true"><img src="/img/fx/explorer.webp" alt=""></div>
       <div class="wrap">
-        <p class="kick">Sur scène</p>
-        <h2 class="h2">Ils ont joué<br>à <span class="neon">Bouliac</span></h2>
+        <p class="kick">{{ t('Sur scène', 'On stage') }}</p>
+        <h2 class="h2">{{ t('Ils ont joué', 'They played') }}<br>{{ t('à', 'in') }} <span class="neon">Bouliac</span></h2>
       </div>
-      <ul class="band-list wrap">
-        <li v-for="b in bands" :key="b.name" class="band" :class="{ star: b.star }">
+      <ul class="band-list wrap" @pointerleave="preview = null">
+        <li v-for="b in bands" :key="b.name" class="band" :class="{ star: b.star }" @pointerenter="preview = b.img">
+          <img class="band-thumb" :src="b.img" alt="" loading="lazy">
           <span class="band-name">{{ b.name }}</span>
-          <span class="band-meta">{{ b.tag }}<b>{{ b.year }}</b></span>
+          <span class="band-meta">{{ tr(b.tag) }}<b>{{ b.year }}</b></span>
         </li>
-        <li class="band band--more"><span class="band-name">+ des dizaines d’autres</span></li>
+        <li class="band band--more" @pointerenter="preview = null"><span class="band-name">{{ t('+ des dizaines d’autres', '+ dozens more') }}</span></li>
       </ul>
+      <HoverPreview :src="preview" tone="rock" />
 
       <div class="wrap tour" data-reveal="-1">
-        <img src="/img/botr/lEHXtgGmCtM.webp" alt="Electric Mary sur la scène de Bouliac On The Rock, 2023" loading="lazy">
+        <img src="/img/botr/lEHXtgGmCtM.webp" :alt="t('Electric Mary sur la scène de Bouliac On The Rock, 2023', 'Electric Mary on the Bouliac On The Rock stage, 2023')" loading="lazy">
         <div class="tour-copy">
-          <p class="tour-stamp">Date officielle de tournée</p>
-          <p class="tour-title">Electric Mary,<br><span class="neon" style="--glow: var(--color-gold)">de Melbourne à Bouliac</span></p>
-          <p>Le groupe de power rock australien a inscrit Bouliac On The Rock comme date officielle de sa tournée européenne en 2023, avec The Mercury Riots venus de Los Angeles. Un festival de village sur la carte d’une tournée internationale : c’est le réseau que Gaël a construit.</p>
+          <p class="tour-stamp">{{ t('Date officielle de tournée', 'Official tour date') }}</p>
+          <p class="tour-title">Electric Mary,<br><span class="neon" style="--glow: var(--color-gold)">{{ t('de Melbourne à Bouliac', 'from Melbourne to Bouliac') }}</span></p>
+          <p>{{ t('Le groupe de power rock australien a inscrit Bouliac On The Rock comme date officielle de sa tournée européenne en 2023, avec The Mercury Riots venus de Los Angeles. Un festival de village sur la carte d’une tournée internationale : c’est le réseau que Gaël a construit.', 'The Australian power rock band made Bouliac On The Rock an official date of its 2023 European tour, sharing the bill with The Mercury Riots from Los Angeles. A village festival on an international tour map: that’s the network Gaël built.') }}</p>
         </div>
       </div>
     </section>
@@ -182,16 +189,16 @@ useGsap(root, (mm) => {
       <span class="know-stripes" aria-hidden="true" />
       <div class="fl fl-strat" data-depth="0.7" aria-hidden="true"><img src="/img/fx/strat.webp" alt=""></div>
       <div class="wrap">
-        <p class="kick kick--dark">Au-delà des voitures et du rock</p>
-        <h2 class="h2 h2--dark">Votre événement,<br>par quelqu’un qui l’a <span class="script-red">fait 16 fois</span></h2>
-        <p class="know-lede" data-reveal>Concert, salon, rassemblement, fête de ville, événement d’entreprise : Gaël met à votre service quinze ans d’organisation, une équipe qui sait tenir une journée de plusieurs milliers de personnes, et le carnet d’adresses qui va avec.</p>
+        <p class="kick kick--dark">{{ t('Au-delà des voitures et du rock', 'Beyond cars and rock') }}</p>
+        <h2 class="h2 h2--dark">{{ t('Votre événement,', 'Your event,') }}<br>{{ t('par quelqu’un qui l’a', 'run by someone who’s') }} <span class="script-red">{{ t('fait 16 fois', 'done it 16 times') }}</span></h2>
+        <p class="know-lede" data-reveal>{{ t('Concert, salon, rassemblement, fête de ville, événement d’entreprise : Gaël met à votre service quinze ans d’organisation, une équipe qui sait tenir une journée de plusieurs milliers de personnes, et le carnet d’adresses qui va avec.', 'Concert, trade show, car meet, town fair, corporate event: Gaël brings fifteen years of organising, a crew that knows how to run a day for thousands of people, and the address book that goes with it.') }}</p>
         <div class="passes">
-          <article v-for="(s, i) in skills" :key="s.title" class="pass" :class="`t-${s.tone}`" :data-reveal="[-3, 2, -2, 3][i]">
+          <article v-for="(s, i) in skills" :key="i" class="pass" :class="`t-${s.tone}`" :data-reveal="[-3, 2, -2, 3][i]">
             <span class="pass-hole" aria-hidden="true" />
             <p class="pass-head"><span>All access</span><span>0{{ i + 1 }}</span></p>
-            <h3 class="pass-title">{{ s.title }}</h3>
-            <p class="pass-text">{{ s.text }}</p>
-            <ul class="pass-chips"><li v-for="c in s.chips" :key="c">{{ c }}</li></ul>
+            <h3 class="pass-title">{{ tr(s.title) }}</h3>
+            <p class="pass-text">{{ tr(s.text) }}</p>
+            <ul class="pass-chips"><li v-for="c in s.chips[lang]" :key="c">{{ c }}</li></ul>
           </article>
         </div>
       </div>
@@ -201,14 +208,14 @@ useGsap(root, (mm) => {
     <!-- VIDEOS -->
     <section class="vids section">
       <div class="wrap">
-        <p class="kick">En images</p>
-        <h2 class="h2">Le son <span class="neon">et l’image</span></h2>
+        <p class="kick">{{ t('En images', 'Watch') }}</p>
+        <h2 class="h2">{{ t('Le son', 'Sound') }} <span class="neon">{{ t('et l’image', '& vision') }}</span></h2>
         <div class="vid-grid">
           <figure v-for="(v, i) in festivalVideos" :key="v.id" class="vid" :data-reveal="i % 2 ? 2 : -2">
-            <YtFacade :id="v.id" :title="v.title">
+            <YtFacade :id="v.id" :title="tr(v.title)">
               <span class="vid-play" aria-hidden="true" />
             </YtFacade>
-            <figcaption><b>{{ v.year }}</b> {{ v.title }}</figcaption>
+            <figcaption><b>{{ v.year }}</b> {{ tr(v.title) }}</figcaption>
           </figure>
         </div>
       </div>
@@ -220,13 +227,17 @@ useGsap(root, (mm) => {
       <div class="wrap contact-grid">
         <div>
           <p class="kick">Contact</p>
-          <h2 class="h2">Un événement<br><span class="neon">en tête ?</span></h2>
-          <p class="contact-lede">Une idée, une date, un lieu suffisent pour commencer. Gaël répond en français comme en anglais.</p>
+          <h2 class="h2">{{ t('Un événement', 'Got an event') }}<br><span class="neon">{{ t('en tête ?', 'in mind?') }}</span></h2>
+          <p class="contact-lede">{{ t('Une idée, une date, un lieu suffisent pour commencer. Gaël répond en français comme en anglais.', 'An idea, a date and a place are enough to get started. Gaël answers in English or French.') }}</p>
           <ul class="direct">
             <li><span>Email</span><a :href="`mailto:${CONTACT.email}`">{{ CONTACT.email }}</a></li>
             <li><span>France</span><a :href="CONTACT.phoneFr.href">{{ CONTACT.phoneFr.label }}</a></li>
             <li><span>USA</span><a :href="CONTACT.phoneUs.href">{{ CONTACT.phoneUs.label }}</a></li>
           </ul>
+          <p class="social">
+            <a :href="SOCIAL.facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.7v3h2.6V21z"/></svg>Facebook</a>
+            <a :href="SOCIAL.instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17 2.8 15.5 2.7c-1.6-.1-6.4-.1-8 0-1.5.1-2.8.4-3.9 1.5S2.2 6.6 2.1 8.1c-.1 1.6-.1 6.4 0 8 .1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.6.1 6.4.1 8 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.6.1-6.4 0-8Zm-2 9.7a3.1 3.1 0 0 1-1.8 1.8c-1.2.5-4.1.4-5.2.4s-4 .1-5.2-.4a3.1 3.1 0 0 1-1.8-1.8c-.5-1.2-.4-4.1-.4-5.4s-.1-4.2.4-5.4A3.1 3.1 0 0 1 6.8 5c1.2-.5 4.1-.4 5.2-.4s4-.1 5.2.4A3.1 3.1 0 0 1 19 6.8c.5 1.2.4 4.1.4 5.4s.1 4.2-.4 5.4Z"/></svg>Instagram</a>
+          </p>
         </div>
         <div class="contact-card"><ContactForm variant="rock" subject="Événement" /></div>
       </div>
@@ -234,8 +245,9 @@ useGsap(root, (mm) => {
 
     <footer class="foot">
       <span>© Gaël Lacault · Association Bouliac On The Rock</span>
-      <NuxtLink to="/jeet-kune-do">L’autre facette : Jeet Kune Do →</NuxtLink>
-      <p class="credits">Guitares et micro : Wikimedia Commons, Anil Öztas (CC BY 4.0), Auge=mit (CC BY-SA 4.0), Porius (CC BY 3.0), ZngZng (domaine public), Holger Ellgaard (CC BY-SA 3.0). Photos du festival : archives vidéo de l’événement.</p>
+      <span class="foot-social"><a :href="SOCIAL.facebook" target="_blank" rel="noopener">Facebook</a><a :href="SOCIAL.instagram" target="_blank" rel="noopener">Instagram</a></span>
+      <NuxtLink to="/jeet-kune-do">{{ t('L’autre facette : Jeet Kune Do →', 'The other side: Jeet Kune Do →') }}</NuxtLink>
+      <p class="credits">{{ t('Guitares et micro : Wikimedia Commons', 'Guitars and mic: Wikimedia Commons') }}, Anil Öztas (CC BY 4.0), Auge=mit (CC BY-SA 4.0), Porius (CC BY 3.0), ZngZng ({{ t('domaine public', 'public domain') }}), Holger Ellgaard (CC BY-SA 3.0). {{ t('Photos du festival : archives vidéo de l’événement.', 'Festival photos: the event’s video archive.') }}</p>
     </footer>
   </div>
 </template>
@@ -248,7 +260,9 @@ useGsap(root, (mm) => {
 .h2 { font: 900 clamp(2.6rem, 6.4vw, 6rem)/.9 var(--font-rock); font-stretch: 70%; text-transform: uppercase; letter-spacing: -.005em; }
 .h2 .neon { text-transform: none; font-weight: 400; font-size: 1.15em; letter-spacing: 0; line-height: .8; }
 .h2--dark { color: var(--color-ink); }
-.script-red { font: 400 1.15em/.8 var(--font-script); text-transform: none; color: var(--color-red); }
+.script-red { font: 400 1.15em/.8 var(--font-script); text-transform: none; color: var(--color-red); white-space: nowrap; }
+.know .h2 { font-size: clamp(2.3rem, 5.2vw, 5rem); max-width: 80%; }
+@media (max-width: 860px) { .know .h2 { max-width: none; } }
 .h3 { font: 900 1.6rem var(--font-rock); font-stretch: 70%; text-transform: uppercase; letter-spacing: .05em; margin: 5rem 0 1.5rem; }
 .section { position: relative; overflow: hidden; }
 .plx { position: absolute; inset: -12% 0; width: 100%; height: 124%; object-fit: cover; }
@@ -257,9 +271,14 @@ useGsap(root, (mm) => {
 .nav-home { font-size: 1.6rem; letter-spacing: 0; text-transform: none; }
 .nav-links { display: flex; gap: 1.8rem; }
 .nav-links a { transition: color .2s; } .nav-links a:hover { color: var(--color-gold); }
-.nav-other { border: 1px solid var(--color-gold); color: var(--color-gold); padding: .55rem 1rem; border-radius: 999px; transition: background .2s, color .2s; }
+.nav-end { display: flex; align-items: center; gap: .8rem; }
+.nav-lang { color: var(--color-cream); --ls-on: var(--color-gold); --ls-on-text: var(--color-ink); }
+.nav-other { white-space: nowrap; border: 1px solid var(--color-gold); color: var(--color-gold); padding: .55rem 1rem; border-radius: 999px; transition: background .2s, color .2s; }
 .nav-other:hover { background: var(--color-gold); color: var(--color-ink); }
 @media (max-width: 860px) { .nav-links { display: none; } }
+.nav-home { white-space: nowrap; }
+.nav-other .short { display: none; }
+@media (max-width: 520px) { .nav-other .long { display: none; } .nav-other .short { display: inline; } .nav-end { gap: .5rem; } }
 
 /* HERO */
 .hero { min-height: 100dvh; display: grid; place-items: center; text-align: center; }
@@ -290,6 +309,7 @@ useGsap(root, (mm) => {
 .hero-founder b { display: block; font: 800 .95rem var(--font-rock); text-transform: uppercase; color: var(--color-gold); }
 .hero-cue { position: absolute; bottom: 2rem; left: 50%; translate: -50% 0; z-index: 5; --accent: var(--color-red); }
 @media (max-width: 767px) {
+  .hero-kick .stars { display: none; }
   .fl-lp { top: 12vh; left: -2vw; } .fl-v { top: 9vh; right: -2vw; } .fl-mic { display: none; }
   .fl-charger { width: 80vw; bottom: 12vh; } .fl-camaro { display: none; }
   .hero-founder { right: auto; left: 50%; translate: -50% 0; bottom: 3vh; } .hero-cue { display: none; }
@@ -334,6 +354,7 @@ useGsap(root, (mm) => {
 .bands-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-ink) 15%, transparent 70%); }
 .fl-explorer { right: 4vw; top: 12rem; width: clamp(120px, 14vw, 230px); rotate: 18deg; z-index: 2; }
 .band-list { margin-top: 3rem; }
+.band-thumb { display: none; }
 .band { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: .7rem 0; border-bottom: 1px solid rgb(243 230 207 / .15); max-width: 70%; position: relative; }
 .band-name { font: 900 clamp(1.8rem, 4.4vw, 3.8rem)/1 var(--font-rock); font-stretch: 70%; text-transform: uppercase; transition: color .25s, translate .35s cubic-bezier(.2,.8,.2,1); }
 .band:hover .band-name { color: var(--color-gold); translate: .4em 0; }
@@ -347,6 +368,7 @@ useGsap(root, (mm) => {
 .tour-stamp { justify-self: start; border: 2px solid var(--color-red); color: var(--color-red); font: 900 .75rem var(--font-rock); letter-spacing: .2em; text-transform: uppercase; padding: .35rem .7rem; rotate: -4deg; border-radius: 4px; }
 .tour-title { font: 900 clamp(2rem, 3.6vw, 3.2rem)/.95 var(--font-rock); font-stretch: 70%; text-transform: uppercase; }
 .tour-title .neon { font-weight: 400; text-transform: none; font-size: 1.1em; }
+@media (hover: none) { .band { align-items: center; } .band-thumb { display: block; order: 2; flex: none; width: 4.2rem; aspect-ratio: 4/3; object-fit: cover; border-radius: 3px; margin-left: auto; } }
 @media (max-width: 860px) { .band { max-width: none; } .band-meta { display: none; } .fl-explorer { display: none; } .tour { grid-template-columns: 1fr; } }
 
 /* KNOW-HOW */
@@ -390,6 +412,12 @@ useGsap(root, (mm) => {
 .direct span { width: 4.5rem; font: 800 .7rem var(--font-rock); letter-spacing: .25em; text-transform: uppercase; color: var(--color-gold); }
 .direct a { font-size: 1.15rem; font-weight: 600; transition: color .2s; }
 .direct a:hover { color: var(--color-gold); }
+.social { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.social a { display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1rem .55rem .8rem; border: 1px solid rgb(243 230 207 / .3); border-radius: 999px; font: 800 .75rem var(--font-rock); letter-spacing: .15em; text-transform: uppercase; transition: background .2s, color .2s, border-color .2s; }
+.social a:hover { background: var(--color-cream); color: var(--color-ink); border-color: var(--color-cream); }
+.social svg { width: 1.1rem; height: 1.1rem; }
+.foot-social { display: flex; gap: 1.5rem; }
+.foot-social a:hover { color: var(--color-gold); }
 .contact-card { background: var(--color-cream); color: var(--color-ink); padding: clamp(1.5rem, 3vw, 2.5rem); border-radius: 6px; box-shadow: 0 40px 80px -30px rgb(0 0 0 / .9); }
 @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
 

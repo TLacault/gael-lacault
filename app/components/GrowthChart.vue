@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import gsap from 'gsap'
 import { editions } from '~/data/content'
+import type { T } from '~/composables/useLang'
 
 type Metric = 'visitors' | 'cars' | 'bands'
-const metrics: { key: Metric; label: string; unit: string; color: string }[] = [
-  { key: 'visitors', label: 'Entrées', unit: 'entrées', color: 'var(--color-red)' },
-  { key: 'cars', label: 'Voitures', unit: 'voitures', color: 'var(--color-teal)' },
-  { key: 'bands', label: 'Groupes', unit: 'groupes', color: 'var(--color-gold)' },
+const { t, tr, num } = useLang()
+const metrics: { key: Metric; label: T; unit: T; color: string }[] = [
+  { key: 'visitors', label: { fr: 'Entrées', en: 'Visitors' }, unit: { fr: 'entrées', en: 'visitors' }, color: 'var(--color-red)' },
+  { key: 'cars', label: { fr: 'Voitures', en: 'Cars' }, unit: { fr: 'voitures', en: 'cars' }, color: 'var(--color-teal)' },
+  { key: 'bands', label: { fr: 'Groupes', en: 'Bands' }, unit: { fr: 'groupes', en: 'bands' }, color: 'var(--color-gold)' },
 ]
 const metric = ref<Metric>('visitors')
 const current = computed(() => metrics.find(m => m.key === metric.value)!)
@@ -28,30 +30,30 @@ useGsap(root, (mm) => {
 <template>
   <div ref="root" class="gc">
     <div class="gc-top">
-      <div role="tablist" aria-label="Indicateur" class="gc-tabs">
+      <div role="tablist" :aria-label="t('Indicateur', 'Metric')" class="gc-tabs">
         <button
           v-for="m in metrics" :key="m.key" role="tab" :aria-selected="metric === m.key"
           class="gc-tab" :style="{ '--c': m.color }" @click="metric = m.key"
-        >{{ m.label }}</button>
+        >{{ tr(m.label) }}</button>
       </div>
       <p class="gc-read" aria-live="polite">
         <span class="gc-read-year">{{ shown.year }}</span>
-        <span v-if="'covid' in shown">Covid · pas d’édition</span>
-        <span v-else><b>{{ shown[metric].toLocaleString('fr-FR') }}</b> {{ current.unit }}</span>
+        <span v-if="'covid' in shown">{{ t('Covid · pas d’édition', 'Covid · no festival') }}</span>
+        <span v-else><b>{{ num(shown[metric]) }}</b> {{ tr(current.unit) }}</span>
       </p>
     </div>
     <div class="gc-plot" :style="{ gridTemplateColumns: `repeat(${editions.length}, 1fr)` }" @pointerleave="hover = null">
       <div
         v-for="(e, i) in editions" :key="e.year" class="gc-col"
         @pointerenter="hover = i" @focus="hover = i" @blur="hover = null"
-        tabindex="0" :aria-label="'covid' in e ? `${e.year} : pas d'édition (covid)` : `${e.year} : ${e[metric]} ${current.unit}`"
+        tabindex="0" :aria-label="'covid' in e ? `${e.year} : ${t('pas d’édition (covid)', 'no festival (covid)')}` : `${e.year} : ${num(e[metric])} ${tr(current.unit)}`"
       >
         <div v-if="'covid' in e" class="gc-covid"><span class="gc-hatch stripes" /><span class="gc-covid-t">Covid</span></div>
         <div v-else class="gc-bar" :class="{ on: hover === i }" :style="{ height: `${(e[metric] / max) * 100}%`, background: current.color, '--c': current.color }" />
         <span class="gc-year">{{ String(e.year).slice(2) }}</span>
       </div>
     </div>
-    <p class="gc-note">Chiffres provisoires, à remplacer par les vrais bilans.</p>
+    <p class="gc-note">{{ t('Chiffres provisoires, à remplacer par les vrais bilans.', 'Provisional figures, to be replaced with the real numbers.') }}</p>
   </div>
 </template>
 
