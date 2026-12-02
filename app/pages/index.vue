@@ -96,8 +96,8 @@ onMounted(() => {
 .title-jkd em { font-style: italic; }
 .sub-jkd { margin: 1.2rem 0 0 auto; max-width: 30ch; color: color-mix(in oklab, var(--color-bone) 75%, transparent); }
 .go-jkd { display: inline-flex; align-items: center; gap: .8rem; margin-top: 1.6rem; font-size: .8rem; letter-spacing: .3em; text-transform: uppercase; }
-.go-jkd i { width: 3rem; height: 1px; background: var(--color-blood); transition: width .5s cubic-bezier(.2,.7,.1,1); }
-.group:hover .go-jkd i { width: 5rem; }
+.go-jkd i { width: 5rem; height: 1px; background: var(--color-blood); transform: scaleX(.6); transform-origin: right; transition: transform .5s cubic-bezier(.2,.7,.1,1); }
+.group:hover .go-jkd i { transform: scaleX(1); }
 
 .name { position: absolute; left: var(--split); top: 3.5vh; translate: -50% 0; z-index: 5; pointer-events: none; display: flex; gap: .4em; white-space: nowrap; font-size: clamp(.8rem, 1.1vw, 1rem); letter-spacing: .4em; text-transform: uppercase; }
 .name span:first-child { color: var(--color-ink); font-family: var(--font-rock); font-weight: 900; }

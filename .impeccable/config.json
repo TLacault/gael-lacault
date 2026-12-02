@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "layout-transition",
+        "value": "*",
+        "files": [
+          "app/components/GrowthChart.vue"
+        ],
+        "createdAt": "2026-12-02T16:44:06.737Z",
+        "reason": "Claude: bars morph between metrics inside fixed-height grid cells; scaleY is already used by the GSAP scroll reveal"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "app/pages/festival.vue"
+        ],
+        "createdAt": "2026-12-02T16:44:06.746Z",
+        "reason": "Claude: border-right is the ink divider between image and copy in a two-column brutalist card, not an accent tab"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "app/pages/jeet-kune-do.vue"
+        ],
+        "createdAt": "2026-12-02T16:44:06.754Z",
+        "reason": "Claude: border-left on .vid-play::after is the CSS triangle of the play icon"
+      }
+    ]
+  }
+}
