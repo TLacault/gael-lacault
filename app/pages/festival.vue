@@ -309,10 +309,21 @@ useGsap(root, (mm) => {
 .hero-founder b { display: block; font: 800 .95rem var(--font-rock); text-transform: uppercase; color: var(--color-gold); }
 .hero-cue { position: absolute; bottom: 2rem; left: 50%; translate: -50% 0; z-index: 5; --accent: var(--color-red); }
 @media (max-width: 767px) {
+  /* phones: fewer, smaller props pushed to the edges so the logo breathes */
+  .hero { padding: 5rem 0 9rem; }
+  .hero-kick { font-size: .58rem; letter-spacing: .16em; }
   .hero-kick .stars { display: none; }
-  .fl-lp { top: 12vh; left: -2vw; } .fl-v { top: 9vh; right: -2vw; } .fl-mic { display: none; }
-  .fl-charger { width: 80vw; bottom: 12vh; } .fl-camaro { display: none; }
-  .hero-founder { right: auto; left: 50%; translate: -50% 0; bottom: 3vh; } .hero-cue { display: none; }
+  .hero-script { font-size: 26vw; }
+  .hero-block { font-size: 8vw; }
+  .hero-dates { font-size: .8rem; margin-top: 1rem; }
+  .fl-lp { top: 9vh; left: -7vw; width: 25vw; } .fl-v { top: 8vh; right: -6vw; width: 23vw; }
+  .fl-mic, .fl-camaro { display: none; }
+  .fl-charger { width: 66vw; left: -10vw; bottom: 3vh; }
+  .hero-founder { right: 4vw; left: auto; translate: none; bottom: 4vh; padding: .3rem .8rem .3rem .3rem; font-size: .68rem; gap: .5rem; }
+  .hero-founder img { width: 34px; height: 34px; }
+  .hero-founder b { font-size: .75rem; white-space: nowrap; }
+  .hero-cue { display: none; }
+  .nav-home { font-size: 1.25rem; }
 }
 
 .marquee { position: relative; z-index: 3; background: var(--color-red); color: var(--color-cream); padding: .9rem 0; }

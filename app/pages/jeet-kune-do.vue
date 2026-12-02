@@ -339,6 +339,7 @@ useGsap(root, (mm) => {
 @keyframes fade { from { opacity: 0; } }
 .hero-cap { position: absolute; right: 5vw; bottom: 12vh; writing-mode: vertical-rl; font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: var(--color-ash); }
 .hero-cue { position: absolute; bottom: 2rem; left: 50%; translate: -50% 0; --accent: var(--color-blood); }
+@media (max-width: 767px) { .hero-cap, .hero-cue { display: none; } .hero-copy { padding-bottom: 8vh; } .hero-copy .kicker { font-size: .6rem; letter-spacing: .25em; line-height: 1.8; } .hero-sub { font-size: .95rem; } }
 
 .statement { padding: 14rem 5vw; }
 .statement-text { max-width: 1100px; margin-inline: auto; font: 400 clamp(1.8rem, 3.8vw, 3.6rem)/1.15 var(--font-serif); letter-spacing: -.01em; text-wrap: pretty; }

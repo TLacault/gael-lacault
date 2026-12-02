@@ -61,7 +61,10 @@ onMounted(() => {
     </NuxtLink>
 
     <h1 class="name"><span>Gaël</span> <span>Lacault</span></h1>
-    <LangSwitch class="home-lang" />
+    <div class="home-top">
+      <p class="home-name" aria-hidden="true"><span>Gaël</span> <span>Lacault</span></p>
+      <LangSwitch class="home-lang" />
+    </div>
   </main>
 </template>
 
@@ -100,7 +103,10 @@ onMounted(() => {
 .go-jkd i { width: 5rem; height: 1px; background: var(--color-blood); transform: scaleX(.6); transform-origin: right; transition: transform .5s cubic-bezier(.2,.7,.1,1); }
 .group:hover .go-jkd i { transform: scaleX(1); }
 
-.home-lang { position: absolute; z-index: 6; top: 3vh; right: 3vw; color: var(--color-bone); --ls-on: var(--color-bone); --ls-on-text: var(--color-night); }
+.home-top { position: absolute; z-index: 6; top: 3vh; left: 3vw; right: 3vw; display: flex; justify-content: flex-end; align-items: center; pointer-events: none; }
+.home-top > * { pointer-events: auto; }
+.home-name { display: none; }
+.home-lang { color: var(--color-bone); --ls-on: var(--color-bone); --ls-on-text: var(--color-night); }
 .name { position: absolute; left: var(--split); top: 3.5vh; translate: -50% 0; z-index: 5; pointer-events: none; display: flex; gap: .4em; white-space: nowrap; font-size: clamp(.8rem, 1.1vw, 1rem); letter-spacing: .4em; text-transform: uppercase; }
 .name span:first-child { color: var(--color-gold); font-family: var(--font-rock); font-weight: 900; }
 .name span:last-child { color: var(--color-bone); font-family: var(--font-serif); font-style: italic; letter-spacing: .15em; text-transform: none; font-size: 1.3em; }
@@ -112,11 +118,21 @@ onMounted(() => {
 
 @media (max-width: 767px) {
   .side--rock { bottom: 50%; } .side--jkd { top: 50%; clip-path: none; }
-  .side-copy, .side-copy--jkd { max-width: 88vw; bottom: 4vh; }
-  .side-copy:not(.side-copy--jkd) { bottom: 3vh; }
-  .rock-fl--lp { width: 20vw; top: 5vh; left: auto; right: 6vw; } .rock-fl--car { display: none; }
-  .title-rock .neon { font-size: 18vw; } .title-jkd { font-size: 15vw; }
-  .sub-rock, .sub-jkd { font-size: .85rem; } .go-rock { margin-top: .8rem; padding: .5rem 1rem; }
-  .name { left: 50%; top: 50%; translate: -50% -50%; background: var(--color-night); padding: .5rem 1rem; }
+  /* phones: two calm halves, the name and the language switch in one top bar */
+  .home-top { top: 0; left: 0; right: 0; padding: 1rem 5vw; justify-content: space-between; background: linear-gradient(rgb(18 13 11 / .85), transparent); }
+  .home-name { display: flex; gap: .35em; align-items: baseline; font-size: .85rem; letter-spacing: .3em; text-transform: uppercase; }
+  .home-name span:first-child { color: var(--color-gold); font-family: var(--font-rock); font-weight: 900; }
+  .home-name span:last-child { color: var(--color-bone); font-family: var(--font-serif); font-style: italic; letter-spacing: .05em; text-transform: none; font-size: 1.25em; }
+  .name { display: none; }
+  .rock-fl { display: none; }
+  .side-copy, .side-copy--jkd { left: 6vw; right: 6vw; max-width: none; bottom: 4vh; }
+  .side-copy--jkd { left: auto; }
+  .kicker-rock, .kicker-jkd { font-size: .65rem; letter-spacing: .3em; }
+  .title-rock .neon { font-size: 17vw; } .title-rock b { font-size: 6.4vw; }
+  .title-jkd { font-size: 14vw; margin-top: .4rem; }
+  .sub-rock, .sub-jkd { font-size: .85rem; margin-top: .7rem; max-width: 30ch; }
+  .sub-jkd { margin-left: auto; }
+  .go-rock { margin-top: .9rem; padding: .55rem 1.1rem; font-size: .8rem; }
+  .go-jkd { margin-top: .9rem; }
 }
 </style>

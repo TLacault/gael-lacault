@@ -29,6 +29,9 @@ html { background: #0d0c0b; }
 ::view-transition { background: #0d0c0b; }
 html { scrollbar-width: thin; scrollbar-color: var(--sb-thumb, #888) var(--sb-track, #111); }
 html.lang-pending body { opacity: 0; }
+/* no lonely last words, in either language */
+p, li, figcaption, blockquote { text-wrap: pretty; }
+h1, h2, h3, .hero-dates { text-wrap: balance; }
 body { transition: opacity .3s; }
 /* language switch: the old text softly blurs out while the new one settles in */
 .vt-lang::view-transition-old(root) { animation: lang-out .28s ease-in both; }
