@@ -41,6 +41,23 @@ function buildStatement() {
   statementFx = { revert: () => { tw.scrollTrigger?.kill(); tw.kill(); split.revert() } }
 }
 watch(lang, async () => { await nextTick(); buildStatement() })
+
+// Touch screens: the timeline is a native swipe row (no pin), so the counter follows the swipe, and
+// photos and videos come into colour when they reach the screen instead of on hover.
+onMounted(() => {
+  const row = root.value!.querySelector<HTMLElement>('#parcours .fx-hscroll')
+  const cards = [...root.value!.querySelectorAll<HTMLElement>('.tl-card')]
+  const onSwipe = () => {
+    const x = row!.scrollLeft + row!.clientWidth * 0.35
+    let i = cards.findIndex(c => c.offsetLeft + c.offsetWidth > x)
+    if (i < 0) i = cards.length - 1
+    tlIndex.value = i
+  }
+  row?.addEventListener('scroll', onSwipe, { passive: true })
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting)), { threshold: 0.6 })
+  root.value!.querySelectorAll('.tl-card, .vid').forEach(el => io.observe(el))
+  onBeforeUnmount(() => { row?.removeEventListener('scroll', onSwipe); io.disconnect() })
+})
 onBeforeUnmount(() => statementFx?.revert())
 
 useGsap(root, (mm) => {
@@ -353,10 +370,11 @@ useGsap(root, (mm) => {
 .tl-card { --h: min(56vh, 520px); flex: 0 0 auto; width: calc(var(--h) * var(--r)); min-width: 15rem; scroll-snap-align: start; }
 @media (max-width: 767px) { .tl-card { --h: min(48vh, 420px); max-width: 86vw; } }
 .tl-img { height: var(--h); overflow: hidden; background: #111; }
-.tl-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; scale: 1.08; filter: grayscale(1) contrast(1.08); transition: filter .6s; }
+.tl-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; scale: 1.08; filter: grayscale(1) contrast(1.08); transition: filter .8s; }
 .tl-img--text { display: grid; place-items: center; background: var(--color-blood); }
 .tl-img--text span { font: italic 400 clamp(5rem, 9vw, 8rem) var(--font-serif); color: var(--color-night); }
 .tl-card:hover .tl-img img { filter: grayscale(0); }
+@media (hover: none) { .tl-card.in-view .tl-img img, .vid.in-view :deep(img) { filter: grayscale(0); } }
 .tl-year { display: flex; align-items: baseline; gap: 1rem; margin-top: 1.2rem; font: 400 2.6rem/1 var(--font-serif); border-top: 1px solid color-mix(in oklab, var(--color-bone) 20%, transparent); padding-top: 1rem; }
 .tl-year span { font: 400 .72rem var(--font-sans); letter-spacing: .3em; text-transform: uppercase; color: var(--color-blood); }
 .tl-text { margin-top: .6rem; font-size: .95rem; color: color-mix(in oklab, var(--color-bone) 75%, transparent); max-width: 40ch; }
@@ -423,7 +441,7 @@ useGsap(root, (mm) => {
 .vids { padding: 10rem 0; }
 .vid-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; }
 .vid.big { grid-column: 1 / -1; }
-.vid :deep(img) { filter: grayscale(1) brightness(.8); transition: filter .5s, scale .5s; }
+.vid :deep(img) { filter: grayscale(1) brightness(.8); transition: filter .8s, scale .5s; }
 .vid:hover :deep(img) { filter: grayscale(0) brightness(.9); }
 .vid-play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 5rem; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--color-bone); transition: background .3s, scale .3s; }
 .vid-play::after { content: ""; position: absolute; left: 54%; top: 50%; translate: -50% -50%; border-left: 16px solid var(--color-bone); border-block: 10px solid transparent; }

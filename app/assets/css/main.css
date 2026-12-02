@@ -25,6 +25,8 @@
   --color-blood: #d3262b;
 }
 
+html { background: #0d0c0b; }
+::view-transition { background: #0d0c0b; }
 html { scrollbar-width: thin; scrollbar-color: var(--sb-thumb, #888) var(--sb-track, #111); }
 html.lang-pending body { opacity: 0; }
 body { transition: opacity .3s; }
