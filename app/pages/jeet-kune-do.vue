@@ -27,7 +27,7 @@ const reasons = [
 function onTimeline(tween: gsap.core.Tween) {
   tween.eventCallback('onUpdate', () => (tlIndex.value = Math.min(timeline.length - 1, Math.floor(tween.progress() * timeline.length))))
   gsap.utils.toArray<HTMLElement>('.tl-img img', root.value).forEach((img) => {
-    gsap.fromTo(img, { xPercent: -8 }, { xPercent: 8, ease: 'none', scrollTrigger: { trigger: img.parentElement, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } })
+    gsap.fromTo(img, { xPercent: -3 }, { xPercent: 3, ease: 'none', scrollTrigger: { trigger: img.parentElement, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } })
   })
 }
 
@@ -139,7 +139,7 @@ useGsap(root, (mm) => {
             <p class="tl-count" aria-hidden="true"><b>{{ String(tlIndex + 1).padStart(2, '0') }}</b> / {{ timeline.length }}</p>
           </div>
         </template>
-        <figure v-for="(it, i) in timeline" :key="i" class="tl-card">
+        <figure v-for="(it, i) in timeline" :key="i" class="tl-card" :style="{ '--r': it.r ?? 0.8 }">
           <div v-if="it.img" class="tl-img"><img :src="it.img" :alt="tr(it.text)" loading="lazy"></div>
           <div v-else class="tl-img tl-img--text" aria-hidden="true"><span>{{ it.year }}</span></div>
           <figcaption>
@@ -350,9 +350,10 @@ useGsap(root, (mm) => {
 .tl-head { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; align-items: end; padding: 5.5rem 5vw 2.5rem; }
 .tl-count { flex: none; font: 400 1rem var(--font-serif); color: var(--color-ash); font-variant-numeric: tabular-nums; }
 .tl-count b { font-size: 3rem; color: var(--color-bone); font-weight: 400; }
-.tl-card { flex: 0 0 auto; width: min(78vw, 440px); scroll-snap-align: start; }
-.tl-img { height: min(56vh, 520px); overflow: hidden; background: #111; }
-.tl-img img { width: 116%; max-width: none; height: 100%; margin-left: -8%; object-fit: cover; filter: grayscale(1) contrast(1.08); transition: filter .6s; }
+.tl-card { --h: min(56vh, 520px); flex: 0 0 auto; width: calc(var(--h) * var(--r)); min-width: 15rem; scroll-snap-align: start; }
+@media (max-width: 767px) { .tl-card { --h: min(48vh, 420px); max-width: 86vw; } }
+.tl-img { height: var(--h); overflow: hidden; background: #111; }
+.tl-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; scale: 1.08; filter: grayscale(1) contrast(1.08); transition: filter .6s; }
 .tl-img--text { display: grid; place-items: center; background: var(--color-blood); }
 .tl-img--text span { font: italic 400 clamp(5rem, 9vw, 8rem) var(--font-serif); color: var(--color-night); }
 .tl-card:hover .tl-img img { filter: grayscale(0); }

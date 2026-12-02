@@ -97,24 +97,25 @@ export const lineage: { name: string; dates: T; role: T }[] = [
 ]
 
 // Captions come from the Flickr titles Gaël wrote himself.
-export const timeline: { year: string; place: T; img?: string; text: T }[] = [
+// r = width / height: each card takes its photo's own shape, so nothing gets cropped.
+export const timeline: { year: string; place: T; img?: string; r?: number; text: T }[] = [
   { year: '1988', place: { fr: 'Paris', en: 'Paris' }, text: { fr: 'Commence par la boxe française. Puis le wing chun traditionnel avec Jean-Pierre Defosse, l’un des premiers Français partis aux États-Unis rapporter le savoir de Bruce Lee.', en: 'Starts with French boxing (savate). Then traditional wing chun with Jean-Pierre Defosse, one of the first Frenchmen to bring Bruce Lee’s knowledge back from the United States.' } },
-  { year: '1990s', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/jeet-center-carter-wong.webp', text: { fr: 'Au Jeet Center d’Alain Deselle, avec Carter Wong. Gaël y devient instructeur.', en: 'At Alain Deselle’s Jeet Center, with Carter Wong. Gaël becomes an instructor there.' } },
-  { year: '1998', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/1998-chinatown-paris-glover.webp', text: { fr: 'Chinatown, avec Jesse Glover, Steve Smith, Alain Deselle et J.-P. Defosse. Première rencontre, lors d’un stage de non classical gung fu.', en: 'Chinatown, with Jesse Glover, Steve Smith, Alain Deselle and J.-P. Defosse. First meeting, at a non classical gung fu seminar.' } },
-  { year: '1999', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/1999-valera-paris.webp', text: { fr: 'Jeet Kune Do chez Valera.', en: 'Jeet Kune Do at Valera’s.' } },
-  { year: '1999', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/1999-carter-wong-paris.webp', text: { fr: 'Avec Carter Wong.', en: 'With Carter Wong.' } },
-  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-linda-lee-taky-kimura.webp', text: { fr: 'Avec Linda Lee, la femme de Bruce Lee, et Taky Kimura, son assistant, au séminaire du Jun Fan Jeet Kune Do Nucleus.', en: 'With Linda Lee, Bruce Lee’s wife, and Taky Kimura, his assistant, at the Jun Fan Jeet Kune Do Nucleus seminar.' } },
-  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-shannon-lee.webp', text: { fr: 'Avec Shannon Lee, la fille de Bruce Lee : « To Gaël, peace & brotherhood ».', en: 'With Shannon Lee, Bruce Lee’s daughter: “To Gaël, peace & brotherhood”.' } },
-  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-ted-wong-bustillo.webp', text: { fr: 'Avec Ted Wong et Richard Bustillo, élèves directs de Bruce Lee.', en: 'With Ted Wong and Richard Bustillo, direct students of Bruce Lee.' } },
-  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-tim-tackett-seattle.webp', text: { fr: 'Avec Tim Tackett.', en: 'With Tim Tackett.' } },
-  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-ecole-taky-kimura.webp', text: { fr: 'Dans l’école de Taky Kimura.', en: 'In Taky Kimura’s school.' } },
-  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-tombe-bruce-lee.webp', text: { fr: 'Sur la tombe de Bruce Lee, Lake View Cemetery.', en: 'At Bruce Lee’s grave, Lake View Cemetery.' } },
-  { year: '2000', place: { fr: 'Corse', en: 'Corsica' }, img: '/img/jkd/2000-flying-kick-corse.webp', text: { fr: 'Flying kick, plage de Nonza.', en: 'Flying kick, Nonza beach.' } },
-  { year: '2001', place: { fr: 'Amsterdam', en: 'Amsterdam' }, img: '/img/jkd/2001-dan-lee-amsterdam.webp', text: { fr: 'Avec Dan Lee, élève de Bruce Lee à Los Angeles.', en: 'With Dan Lee, Bruce Lee’s student in Los Angeles.' } },
-  { year: '2009', place: { fr: 'Genève', en: 'Geneva' }, img: '/img/jkd/2009-geneve-hartmann-glover.webp', text: { fr: 'Chez Pierre Hartmann, avec Jesse Glover.', en: 'At Pierre Hartmann’s, with Jesse Glover.' } },
-  { year: '—', place: { fr: 'Séminaire', en: 'Seminar' }, img: '/img/jkd/seminaire-glover-3.webp', text: { fr: 'Jesse Glover en séminaire.', en: 'Jesse Glover teaching a seminar.' } },
-  { year: '—', place: { fr: 'Séminaire', en: 'Seminar' }, img: '/img/jkd/seminaire-glover-1.webp', text: { fr: 'Aux côtés de Jesse.', en: 'Alongside Jesse.' } },
-  { year: '—', place: { fr: 'Chi sao', en: 'Chi sao' }, img: '/img/jkd/chi-sao-cass-magda.webp', text: { fr: 'Chi sao avec Cass Magda.', en: 'Chi sao with Cass Magda.' } },
+  { year: '1990s', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/jeet-center-carter-wong.webp', r: 1.590, text: { fr: 'Au Jeet Center d’Alain Deselle, avec Carter Wong. Gaël y devient instructeur.', en: 'At Alain Deselle’s Jeet Center, with Carter Wong. Gaël becomes an instructor there.' } },
+  { year: '1998', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/1998-chinatown-paris-glover.webp', r: 1.531, text: { fr: 'Chinatown, avec Jesse Glover, Steve Smith, Alain Deselle et J.-P. Defosse. Première rencontre, lors d’un stage de non classical gung fu.', en: 'Chinatown, with Jesse Glover, Steve Smith, Alain Deselle and J.-P. Defosse. First meeting, at a non classical gung fu seminar.' } },
+  { year: '1999', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/1999-valera-paris.webp', r: 0.689, text: { fr: 'Jeet Kune Do chez Valera.', en: 'Jeet Kune Do at Valera’s.' } },
+  { year: '1999', place: { fr: 'Paris', en: 'Paris' }, img: '/img/jkd/1999-carter-wong-paris.webp', r: 1.013, text: { fr: 'Avec Carter Wong.', en: 'With Carter Wong.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-linda-lee-taky-kimura.webp', r: 1.463, text: { fr: 'Avec Linda Lee, la femme de Bruce Lee, et Taky Kimura, son assistant, au séminaire du Jun Fan Jeet Kune Do Nucleus.', en: 'With Linda Lee, Bruce Lee’s wife, and Taky Kimura, his assistant, at the Jun Fan Jeet Kune Do Nucleus seminar.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-shannon-lee.webp', r: 1.478, text: { fr: 'Avec Shannon Lee, la fille de Bruce Lee : « To Gaël, peace & brotherhood ».', en: 'With Shannon Lee, Bruce Lee’s daughter: “To Gaël, peace & brotherhood”.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-ted-wong-bustillo.webp', r: 1.567, text: { fr: 'Avec Ted Wong et Richard Bustillo, élèves directs de Bruce Lee.', en: 'With Ted Wong and Richard Bustillo, direct students of Bruce Lee.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-tim-tackett-seattle.webp', r: 0.657, text: { fr: 'Avec Tim Tackett.', en: 'With Tim Tackett.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-ecole-taky-kimura.webp', r: 1.466, text: { fr: 'Dans l’école de Taky Kimura.', en: 'In Taky Kimura’s school.' } },
+  { year: '1999', place: { fr: 'Seattle', en: 'Seattle' }, img: '/img/jkd/1999-tombe-bruce-lee.webp', r: 0.710, text: { fr: 'Sur la tombe de Bruce Lee, Lake View Cemetery.', en: 'At Bruce Lee’s grave, Lake View Cemetery.' } },
+  { year: '2000', place: { fr: 'Corse', en: 'Corsica' }, img: '/img/jkd/2000-flying-kick-corse.webp', r: 0.685, text: { fr: 'Flying kick, plage de Nonza.', en: 'Flying kick, Nonza beach.' } },
+  { year: '2001', place: { fr: 'Amsterdam', en: 'Amsterdam' }, img: '/img/jkd/2001-dan-lee-amsterdam.webp', r: 0.678, text: { fr: 'Avec Dan Lee, élève de Bruce Lee à Los Angeles.', en: 'With Dan Lee, Bruce Lee’s student in Los Angeles.' } },
+  { year: '2009', place: { fr: 'Genève', en: 'Geneva' }, img: '/img/jkd/2009-geneve-hartmann-glover.webp', r: 1.676, text: { fr: 'Chez Pierre Hartmann, avec Jesse Glover.', en: 'At Pierre Hartmann’s, with Jesse Glover.' } },
+  { year: '—', place: { fr: 'Séminaire', en: 'Seminar' }, img: '/img/jkd/seminaire-glover-3.webp', r: 0.597, text: { fr: 'Jesse Glover en séminaire.', en: 'Jesse Glover teaching a seminar.' } },
+  { year: '—', place: { fr: 'Séminaire', en: 'Seminar' }, img: '/img/jkd/seminaire-glover-1.webp', r: 0.670, text: { fr: 'Aux côtés de Jesse.', en: 'Alongside Jesse.' } },
+  { year: '—', place: { fr: 'Chi sao', en: 'Chi sao' }, img: '/img/jkd/chi-sao-cass-magda.webp', r: 0.718, text: { fr: 'Chi sao avec Cass Magda.', en: 'Chi sao with Cass Magda.' } },
 ]
 
 export const jkdVideos: { id: string; title: T }[] = [

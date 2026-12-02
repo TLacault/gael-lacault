@@ -37,7 +37,7 @@ onMounted(() => {
 .hp--rock .hp-frame { border: 4px solid var(--color-cream); border-radius: 4px; }
 .hp--mono .hp-frame { aspect-ratio: 10/9; }
 .hp--mono img { filter: grayscale(1) contrast(1.1); }
-.hp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .hp-enter-active, .hp-leave-active { transition: opacity .25s; }
 .hp-enter-from, .hp-leave-to { opacity: 0; }
 @media (pointer: coarse) { .hp { display: none; } }
