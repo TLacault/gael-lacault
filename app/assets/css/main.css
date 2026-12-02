@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --font-rock: "Archivo", "Arial Black", sans-serif;
+  --font-serif: "Bodoni Moda", "Didot", serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Festival: Memphis on cream, ink outlines */
+  --color-cream: #fff3dc;
+  --color-ink: #111;
+  --color-pink: #ff4f9a;
+  --color-sun: #ffd23f;
+  --color-sky: #2ec4e8;
+  --color-grape: #7b4dff;
+  --color-mint: #3ddc97;
+
+  /* JKD: monochrome + one red */
+  --color-night: #0d0d0c;
+  --color-bone: #ebe6dd;
+  --color-ash: #8a857c;
+  --color-blood: #d3262b;
+}
+
+html { scrollbar-width: thin; scrollbar-color: var(--sb-thumb, #888) var(--sb-track, #111); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--color-pink); color: var(--color-ink); }
+
+/* Brutalist block: ink outline + hard offset shadow that "presses" on hover */
+.brut { border: 3px solid var(--color-ink); box-shadow: 6px 6px 0 var(--color-ink); transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s cubic-bezier(.2,.8,.2,1); }
+@media (hover: hover) { .brut-hover:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--color-ink); } }
+.brut-hover:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--color-ink); }
+
+.dots { background-image: radial-gradient(var(--color-ink) 1.4px, transparent 1.6px); background-size: 16px 16px; }
+.stripes { background-image: repeating-linear-gradient(-45deg, var(--color-ink) 0 3px, transparent 3px 12px); }
+
+.section { overflow-x: clip; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
